@@ -3,9 +3,14 @@
 import { AlertTriangle, CloudUpload } from 'lucide-react';
 import { Alert, AlertDescription } from './ui/alert';
 
-export function FileDropzone() {
+type FileDropzoneProps = {
+  title?: string;
+}
+
+export function FileDropzone({ title }: FileDropzoneProps) {
   return (
     <div className="space-y-4 py-8">
+       {title && <h2 className="text-lg font-semibold text-primary mb-4 text-center">{title}</h2>}
       <div className="border-2 border-dashed border-muted-foreground/20 rounded-lg p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-muted/50">
         <CloudUpload className="h-12 w-12 text-muted-foreground" />
         <p className="mt-4 font-semibold text-primary">Click or drag your transcript file here</p>

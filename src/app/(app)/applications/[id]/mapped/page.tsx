@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TranscriptUploader } from '@/components/transcript-uploader';
 import { TranscriptViewer } from '@/components/transcript-viewer';
+import { FileDropzone } from '@/components/file-dropzone';
 
 export default function MappedTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
@@ -87,6 +88,9 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
             </div>
             <TabsContent value="transcript" className="mt-6">
                 <TranscriptViewer transcript={transcript} />
+            </TabsContent>
+            <TabsContent value="map" className="mt-6">
+                <FileDropzone title="Upload Transcript" />
             </TabsContent>
         </Tabs>
 

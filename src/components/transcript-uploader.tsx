@@ -7,14 +7,6 @@ import { useToast } from '@/hooks/use-toast';
 import { X, ChevronDown } from 'lucide-react';
 import { Label } from './ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
-import { FileDropzone } from './file-dropzone';
 
 type StudentInfo = {
   name: string;
@@ -65,6 +57,10 @@ export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }
     }
   };
 
+  const handleAddMoreClick = () => {
+    fileInputRef.current?.click();
+  }
+
   return (
     <div className="space-y-1">
       <Label htmlFor="transcript-upload">Upload Transcript</Label>
@@ -99,19 +95,7 @@ export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }
             </ul>
           </PopoverContent>
         </Popover>
-        <Dialog>
-            <DialogTrigger asChild>
-                <Button>Add more</Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-xl">
-                <DialogHeader>
-                    <DialogTitle className="text-center text-lg font-semibold text-primary">
-                        Upload Transcript
-                    </DialogTitle>
-                </DialogHeader>
-                <FileDropzone />
-            </DialogContent>
-        </Dialog>
+        <Button onClick={handleAddMoreClick}>Add more</Button>
 
         <input 
           ref={fileInputRef}
