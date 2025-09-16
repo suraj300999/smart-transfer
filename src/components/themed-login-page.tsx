@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useActionState, useState } from 'react';
@@ -75,7 +76,9 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
               </Alert>
             )}
 
-            <LoginButton />
+            <div className="flex justify-center">
+              <LoginButton />
+            </div>
             
           </CardContent>
         </Card>
@@ -90,7 +93,7 @@ function LoginButton() {
     <Button 
       type="submit" 
       variant="outline"
-      className="w-full border-accent text-accent hover:bg-accent/10 rounded-full" 
+      className="border-accent text-accent hover:bg-accent/10 rounded-full px-12" 
       disabled={pending} 
       aria-disabled={pending}
     >
