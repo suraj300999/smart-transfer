@@ -8,9 +8,10 @@ import { intelligentTranscriptTagging } from '@/ai/flows/intelligent-transcript-
 import type { IntelligentTranscriptTaggingOutput } from '@/ai/flows/intelligent-transcript-tagging';
 import type { ApplicationStatus } from './definitions';
 import { updateApplicationStatus as updateStatus } from './data';
+import { getTokenStatus, getOrganisationDetails, getUserProfile, login as apiLogin } from './api';
 
 const loginSchema = z.object({
-  email: z.string().email({ message: 'Please enter a valid email.' }),
+  email: z.string().min(1, { message: 'Username is required.' }),
   password: z.string().min(1, { message: 'Password is required.' }),
 });
 
@@ -21,6 +22,7 @@ export type LoginState = {
     server?: string[];
   };
   message?: string | null;
+  userData?: any;
 };
 
 export async function login(prevState: LoginState, formData: FormData): Promise<LoginState> {
@@ -34,17 +36,65 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
       message: 'Invalid fields. Failed to login.',
     };
   }
-  
-  // Mock authentication logic
-  await new Promise((resolve) => setTimeout(resolve, 1000));
 
-  cookies().set('auth_session', 'authenticated_user', { httpOnly: true, secure: process.env.NODE_ENV === 'production', maxAge: 60 * 60 * 24 * 7 });
-  
-  redirect('/');
+  const { email, password } = validatedFields.data;
+
+  try {
+    const loginResponse = await apiLogin(email, password);
+    const token = loginResponse.token;
+
+    if (!token) {
+      return { message: 'Login failed: No token received.' };
+    }
+
+    // Set token in a secure, http-only cookie
+    cookies().set('auth_token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', maxAge: 60 * 60 * 24 * 7 });
+
+    const tokenStatus = await getTokenStatus(token);
+    if (!tokenStatus || !tokenStatus.orgRef?.id || !tokenStatus.userRef?.id) {
+        return { message: 'Failed to verify token status.' };
+    }
+    
+    const [orgDetails, userDetails] = await Promise.all([
+        getOrganisationDetails(tokenStatus.orgRef.id, token),
+        getUserProfile(tokenStatus.userRef.id, token)
+    ]);
+
+    const userData = {
+        token: token,
+        userId: tokenStatus.userRef.id,
+        username: tokenStatus.username,
+        orgRef: tokenStatus.orgRef,
+        role: userDetails.type,
+        name: userDetails.fullName,
+        firstName: userDetails.firstName,
+        lastName: userDetails.lastName,
+        roles: userDetails.roles,
+        email: userDetails.email,
+        orgAccessKeyword: orgDetails.accessKeyword,
+        sponsoredIpedsId: orgDetails.ipedsId,
+        extraData: userDetails.extraData,
+        logo: orgDetails.uiConfig.logoId,
+        department: userDetails.extraData?.department,
+    };
+    
+    return { message: 'Login successful', userData };
+
+  } catch (error: any) {
+    console.error('Login error:', error);
+    return {
+      message: error.message || 'An unexpected error occurred.',
+    };
+  }
 }
 
+export async function handleLoginSuccess() {
+    redirect('/');
+}
+
+
 export async function logout() {
-  cookies().delete('auth_session');
+  cookies().delete('auth_token');
   redirect('/lyon/login');
 }
 

@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useActionState, useState } from 'react';
+import { useActionState, useState, useEffect } from 'react';
 import { useFormStatus } from 'react-dom';
-import { login } from '@/lib/actions';
+import { login, handleLoginSuccess } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,6 +12,8 @@ import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { LyonLogo } from './logos/lyon-logo';
 import { VirtueLogo } from './logos/virtue-logo';
 import { Separator } from './ui/separator';
+import { useAppDispatch } from '@/lib/hooks';
+import { loginSuccess } from '@/lib/features/auth/auth-slice';
 
 type Theme = {
   name: string;
@@ -26,14 +28,23 @@ const logos: { [key: string]: React.ComponentType<any> } = {
 };
 
 export function ThemedLoginPage({ theme }: { theme: Theme }) {
-  const initialState = { message: null, errors: {} };
-  const [state, dispatch] = useActionState(login, initialState);
+  const initialState = { message: null, errors: {}, userData: null };
+  const [state, dispatchAction] = useActionState(login, initialState);
   const [showPassword, setShowPassword] = useState(false);
   const LogoComponent = logos[theme.logo] || null;
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (state.userData) {
+      dispatch(loginSuccess(state.userData));
+      sessionStorage.setItem("top5-user", JSON.stringify(state.userData));
+      handleLoginSuccess();
+    }
+  }, [state.userData, dispatch]);
 
   return (
     <div className="w-full max-w-md">
-      <form action={dispatch}>
+      <form action={dispatchAction}>
         <Card>
           <CardContent className="p-8 space-y-6">
             <div className="flex justify-center pb-6 border-b border-blue-200">
@@ -43,7 +54,7 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
                 <h2 className="font-semibold">Virtue Analytics Smart Transcripts (VAST)</h2>
             </div>
             <div className="space-y-4">
-              <Input id="email" name="email" type="email" placeholder="Username" required />
+              <Input id="email" name="email" type="text" placeholder="Username" required />
               {state.errors?.email && <p className="text-sm text-destructive">{state.errors.email}</p>}
 
               <div className="relative">
@@ -67,7 +78,7 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
               {state.errors?.password && <p className="text-sm text-destructive">{state.errors.password}</p>}
             </div>
 
-            {state.message && (
+            {state.message && !state.userData && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
                 <AlertTitle>Error</AlertTitle>

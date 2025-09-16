@@ -1,8 +1,23 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
  
-// This middleware is currently disabled to prevent redirect loops.
 export function middleware(request: NextRequest) {
+  const authToken = request.cookies.get('auth_token')?.value
+  const { pathname } = request.nextUrl
+
+  const isAuthPage = pathname.includes('/login') || pathname === '/lyon' || pathname === '/virtue'
+
+  if (isAuthPage) {
+    if (authToken) {
+      return NextResponse.redirect(new URL('/', request.url))
+    }
+    return NextResponse.next()
+  }
+
+  if (!authToken) {
+    return NextResponse.redirect(new URL('/lyon/login', request.url))
+  }
+ 
   return NextResponse.next()
 }
  
