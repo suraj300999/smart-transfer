@@ -36,10 +36,9 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
       <form action={dispatch}>
         <Card>
           <CardContent className="p-8 space-y-6">
-            <div className="flex justify-center">
+            <div className="flex justify-center pb-6 border-b border-blue-200">
               {LogoComponent && <LogoComponent />}
             </div>
-            <Separator />
             <div className="text-center">
                 <h2 className="font-semibold">Virtue Analytics Smart Transcripts (VAST)</h2>
             </div>

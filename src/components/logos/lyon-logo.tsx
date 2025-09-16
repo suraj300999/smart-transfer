@@ -5,8 +5,8 @@ export function LyonLogo(props: SVGProps<SVGSVGElement>) {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 200 50"
-      width="150"
-      height="37.5"
+      width="200"
+      height="50"
       {...props}
     >
       <style>
@@ -20,7 +20,7 @@ export function LyonLogo(props: SVGProps<SVGSVGElement>) {
         dominantBaseline="middle"
         textAnchor="middle"
         fontFamily="'Merriweather', serif"
-        fontSize="28"
+        fontSize="32"
         fontWeight="900"
         fill="hsl(var(--primary))"
         letterSpacing="0.1em"
