@@ -1,6 +1,7 @@
-import { ThemedLoginPage } from '@/components/themed-login-page';
-import themes from '@/lib/themes.json';
+// This page is no longer needed as the dynamic route /[theme]/login handles all themed login pages.
+// We will redirect to the dynamic route for backward compatibility.
+import { redirect } from 'next/navigation';
 
 export default function VirtueLoginPage() {
-  return <ThemedLoginPage theme={themes.virtue} />;
+  redirect('/virtue/login');
 }
