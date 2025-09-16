@@ -4,14 +4,13 @@ import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { login } from '@/lib/actions';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle } from 'lucide-react';
-import Link from 'next/link';
 import { LyonLogo } from './logos/lyon-logo';
 import { VirtueLogo } from './logos/virtue-logo';
+import { Separator } from './ui/separator';
 
 type Theme = {
   name: string;
@@ -31,36 +30,25 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
   const LogoComponent = logos[theme.logo] || null;
 
   return (
-    <div className="w-full max-w-md space-y-6">
-      <div className="text-center space-y-4">
-        {LogoComponent && <LogoComponent className="mx-auto" />}
-        <div>
-            <h1 className="text-3xl font-bold tracking-tight text-primary">
-            {theme.title}
-            </h1>
-            <p className="mt-2 text-muted-foreground">
-            {theme.subtitle}
-            </p>
-        </div>
-      </div>
-      
+    <div className="w-full max-w-sm">
       <form action={dispatch}>
         <Card>
-          <CardHeader>
-            <CardTitle>Login</CardTitle>
-            <CardDescription>Enter your credentials to access your account.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email / Username</Label>
-              <Input id="email" name="email" type="email" placeholder="m@example.com" required />
-              {state.errors?.email && <p className="text-sm text-destructive">{state.errors.email}</p>}
+          <CardContent className="p-8 space-y-6">
+            <div className="flex justify-center">
+              {LogoComponent && <LogoComponent />}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input id="password" name="password" type="password" required />
+            <Separator />
+            <div className="text-center">
+                <h2 className="font-semibold">Virtue Analytics Smart Transcripts (VAST)</h2>
+            </div>
+            <div className="space-y-4">
+              <Input id="email" name="email" type="email" placeholder="Username" required />
+              {state.errors?.email && <p className="text-sm text-destructive">{state.errors.email}</p>}
+
+              <Input id="password" name="password" type="password" placeholder="Password" required />
               {state.errors?.password && <p className="text-sm text-destructive">{state.errors.password}</p>}
             </div>
+
             {state.message && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
@@ -68,13 +56,10 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
                 <AlertDescription>{state.message}</AlertDescription>
               </Alert>
             )}
-          </CardContent>
-          <CardFooter className="flex flex-col gap-4">
+
             <LoginButton />
-            <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
-              Forgot Password?
-            </Link>
-          </CardFooter>
+            
+          </CardContent>
         </Card>
       </form>
     </div>
@@ -84,7 +69,12 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
 function LoginButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" className="w-full" disabled={pending} aria-disabled={pending}>
+    <Button 
+      type="submit" 
+      className="w-full bg-accent text-accent-foreground hover:bg-accent/90 rounded-full" 
+      disabled={pending} 
+      aria-disabled={pending}
+    >
       {pending ? 'Logging in...' : 'Login'}
     </Button>
   );
