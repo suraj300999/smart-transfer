@@ -1,17 +1,8 @@
-import { LoginForm } from '@/components/login-form';
+// This page is no longer directly used.
+// The login form is now rendered through dynamic routes like /lyon or /virtue.
+// We will redirect to a default theme.
+import { redirect } from 'next/navigation';
 
 export default function LoginPage() {
-  return (
-    <div className="w-full max-w-md space-y-6">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-primary">
-          VAST Navigator
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Sign in to manage student applications
-        </p>
-      </div>
-      <LoginForm />
-    </div>
-  );
+  redirect('/lyon');
 }

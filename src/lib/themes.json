@@ -1,0 +1,14 @@
+{
+  "lyon": {
+    "name": "Lyon College",
+    "logo": "lyon",
+    "title": "Welcome to VAST Navigator",
+    "subtitle": "Sign in to manage student applications"
+  },
+  "virtue": {
+    "name": "Virtue Analytics",
+    "logo": "virtue",
+    "title": "Virtue Analytics Portal",
+    "subtitle": "Access your analytics dashboard"
+  }
+}
