@@ -14,9 +14,12 @@ import {
   Clock,
   Ban,
   BookOpen,
-  ChevronDown
+  ChevronDown,
+  Menu
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { useState } from 'react';
 
 const navItems = [
   { href: '/', label: 'Home', icon: Home },
@@ -29,11 +32,10 @@ const navItems = [
   { href: '/denied', label: 'Denied', icon: Ban },
 ];
 
-export function AppSidebar() {
+function SidebarContent() {
   const pathname = usePathname();
-
   return (
-    <aside className="hidden w-64 flex-col border-r bg-card p-4 text-card-foreground md:flex">
+    <>
       <div className="flex items-center gap-2 pb-4 mb-4 border-b">
         <BookOpen className="h-8 w-8 text-primary" />
         <h1 className="text-xl font-bold tracking-tight text-primary">LYON COLLEGE</h1>
@@ -72,6 +74,32 @@ export function AppSidebar() {
             All Rights Reserved.
          </p>
       </div>
+    </>
+  )
+}
+
+export function AppSidebar() {
+  return (
+    <aside className="hidden w-64 flex-col border-r bg-card p-4 text-card-foreground md:flex">
+      <SidebarContent />
     </aside>
   );
+}
+
+export function MobileSidebar() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <Sheet open={isOpen} onOpenChange={setIsOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" className="md:hidden">
+          <Menu className="h-6 w-6" />
+          <span className="sr-only">Toggle navigation menu</span>
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-64 p-4 flex flex-col">
+        <SidebarContent />
+      </SheetContent>
+    </Sheet>
+  )
 }
