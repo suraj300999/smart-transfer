@@ -2,14 +2,14 @@ import type { Student, StudentApplication, ApplicationStatus } from './definitio
 
 // In-memory store to simulate a database.
 let students: Student[] = [
-  { id: 'stu_001', name: 'Darren Annor', email: 'darren.a@university.edu', gpa: 3.83, act: null, counselor: 'Mia Gray' },
-  { id: 'stu_002', name: 'Alex Medeiros', email: 'alex.m@university.edu', gpa: 3.58, act: null, counselor: 'Daniel Hughes' },
-  { id: 'stu_003', name: 'Misha Liberman', email: 'misha.l@university.edu', gpa: 3.85, act: null, counselor: 'Isabella Ward' },
-  { id: 'stu_004', name: 'Jackie Reardon', email: 'jackie.r@university.edu', gpa: null, act: null, counselor: 'Emma Cooper' },
-  { id: 'stu_005', name: 'Aidan Rogalski', email: 'aidan.r@university.edu', gpa: 3.59, act: null, counselor: 'Abigail Fisher' },
-  { id: 'stu_006', name: 'Jimmy Redfern', email: 'jimmy.r@university.edu', gpa: 3.9, act: null, counselor: 'Alice Bennett' },
-  { id: 'stu_007', name: 'Emma Alvarez Diaz', email: 'emma.a@university.edu', gpa: 3.96, act: null, counselor: 'Abigail Fisher' },
-  { id: 'stu_008', name: 'Max Olson', email: 'max.o@university.edu', gpa: 3.44, act: null, counselor: 'Joseph Simmons' },
+  { id: 'stu_001', name: 'Darren Annor', email: 'darren.a@university.edu', gpa: 3.83, act: null, sat: 1400, counselor: 'Mia Gray', courseApplied: 'Computer Science', isFirstGeneration: true, faculty: 'Engineering', isAthlete: false, isTwin: false, isLegacy: false },
+  { id: 'stu_002', name: 'Alex Medeiros', email: 'alex.m@university.edu', gpa: 3.58, act: 28, sat: 1320, counselor: 'Daniel Hughes', courseApplied: 'Business Administration', isFirstGeneration: false, faculty: 'Business', isAthlete: true, isTwin: false, isLegacy: true },
+  { id: 'stu_003', name: 'Misha Liberman', email: 'misha.l@university.edu', gpa: 3.85, act: 32, sat: null, counselor: 'Isabella Ward', courseApplied: 'Social Work', isFirstGeneration: false, faculty: 'Social Work', isAthlete: false, isTwin: true, isLegacy: false },
+  { id: 'stu_004', name: 'Jackie Reardon', email: 'jackie.r@university.edu', gpa: null, act: null, sat: 1500, counselor: 'Emma Cooper', courseApplied: 'Fine Arts', isFirstGeneration: true, faculty: 'Arts & Sciences', isAthlete: false, isTwin: false, isLegacy: false },
+  { id: 'stu_005', name: 'Aidan Rogalski', email: 'aidan.r@university.edu', gpa: 3.59, act: 29, sat: 1350, counselor: 'Abigail Fisher', courseApplied: 'Mechanical Engineering', isFirstGeneration: false, faculty: 'Engineering', isAthlete: true, isTwin: false, isLegacy: false },
+  { id: 'stu_006', name: 'Jimmy Redfern', email: 'jimmy.r@university.edu', gpa: 3.9, act: 34, sat: 1550, counselor: 'Alice Bennett', courseApplied: 'Economics', isFirstGeneration: false, faculty: 'Arts & Sciences', isAthlete: false, isTwin: false, isLegacy: true },
+  { id: 'stu_007', name: 'Emma Alvarez Diaz', email: 'emma.a@university.edu', gpa: 3.96, act: 35, sat: 1580, counselor: 'Abigail Fisher', courseApplied: 'Biology', isFirstGeneration: true, faculty: 'Arts & Sciences', isAthlete: true, isTwin: false, isLegacy: false },
+  { id: 'stu_008', name: 'Max Olson', email: 'max.o@university.edu', gpa: 3.44, act: 27, sat: 1280, counselor: 'Joseph Simmons', courseApplied: 'History', isFirstGeneration: false, faculty: 'Arts & Sciences', isAthlete: false, isTwin: false, isLegacy: false },
 ];
 
 let applications: StudentApplication[] = [
@@ -67,7 +67,9 @@ export function getHydratedApplications(status?: ApplicationStatus) {
             lastName: student?.name.split(' ')[1] || '',
             gpa: student?.gpa,
             act: student?.act,
+            sat: student?.sat,
             counselor: student?.counselor,
+            studentData: student,
         };
     });
 }

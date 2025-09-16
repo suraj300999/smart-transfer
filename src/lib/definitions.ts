@@ -4,7 +4,14 @@ export type Student = {
   email: string;
   gpa: number | null;
   act: number | null;
+  sat: number | null;
   counselor: string;
+  courseApplied: string;
+  isFirstGeneration: boolean;
+  faculty: string;
+  isAthlete: boolean;
+  isTwin: boolean;
+  isLegacy: boolean;
 };
 
 export type ApplicationStatus = 'Pending' | 'Reviewed' | 'Approved' | 'Rejected' | 'Waitlisted' | 'Registrar Review' | 'Faculty Review';

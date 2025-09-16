@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { StudentApplication } from '@/lib/definitions';
+import type { Student, StudentApplication, ApplicationStatus } from '@/lib/definitions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -16,9 +16,10 @@ import { Label } from '@/components/ui/label';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
 import { ArrowUpDown, CheckCircle, Download, MoreHorizontal, SlidersHorizontal, UserCircle } from 'lucide-react';
 import { MoveStudentDialog } from './move-student-dialog';
+import { AdmissionsCard } from './admissions-card';
 import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
-import type { ApplicationStatus } from '@/lib/definitions';
+
 
 type ApplicationData = StudentApplication & {
   studentName: string;
@@ -27,6 +28,7 @@ type ApplicationData = StudentApplication & {
   gpa: number | null;
   act: number | null;
   counselor: string;
+  studentData?: Student;
 };
 
 type ApplicationsTableProps = {
@@ -53,6 +55,7 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
 
 export function ApplicationsTable({ title, applications }: ApplicationsTableProps) {
   const [dialogState, setDialogState] = useState<DialogState | null>(null);
+  const [selectedApplication, setSelectedApplication] = useState<ApplicationData | null>(null);
   const { toast } = useToast();
   const pathname = usePathname();
 
@@ -171,11 +174,15 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                   {applications.map((app) => (
                     <TableRow key={app.id}>
                       <TableCell className="font-medium">
-                        <Link href={`/applications/${app.studentId}`} className="text-primary hover:underline">
+                        <Button variant="link" className="p-0 h-auto" onClick={() => setSelectedApplication(app)}>
                             {app.id.replace('app_', '')}
+                        </Button>
+                      </TableCell>
+                       <TableCell>
+                        <Link href={`/applications/${app.studentId}`} className="text-primary hover:underline">
+                          {app.firstName}
                         </Link>
                       </TableCell>
-                      <TableCell>{app.firstName}</TableCell>
                       <TableCell>{app.lastName}</TableCell>
                       <TableCell>{app.act || '-'}</TableCell>
                       <TableCell>{app.gpa || '-'}</TableCell>
@@ -246,6 +253,12 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
         onConfirm={handleConfirmMove}
         studentName={dialogState?.studentName || ''}
         destination={dialogState?.destination || ''}
+      />
+
+      <AdmissionsCard 
+        isOpen={!!selectedApplication}
+        onClose={() => setSelectedApplication(null)}
+        application={selectedApplication}
       />
     </>
   );
