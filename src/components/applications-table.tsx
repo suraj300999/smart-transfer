@@ -3,7 +3,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import type { StudentApplication, Student } from '@/lib/definitions';
+import { usePathname } from 'next/navigation';
+import type { StudentApplication } from '@/lib/definitions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -16,6 +17,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { ArrowUpDown, CheckCircle, Download, MoreHorizontal, SlidersHorizontal, UserCircle } from 'lucide-react';
 import { MoveStudentDialog } from './move-student-dialog';
 import { useToast } from '@/hooks/use-toast';
+import { updateApplicationStatus } from '@/lib/actions';
+import type { ApplicationStatus } from '@/lib/definitions';
 
 type ApplicationData = StudentApplication & {
   studentName: string;
@@ -35,35 +38,60 @@ type DialogState = {
   isOpen: boolean;
   studentName: string;
   studentId: string;
-  destination: string;
+  destination: ApplicationStatus;
 };
 
-export function ApplicationsTable({ title, applications: initialApplications }: ApplicationsTableProps) {
-  const [applications, setApplications] = useState(initialApplications);
-  const [dialogState, setDialogState] = useState<DialogState>({ isOpen: false, studentName: '', studentId: '', destination: '' });
+const statusMapping: { [key: string]: ApplicationStatus } = {
+    "Incoming Applications": "Pending",
+    "Mapped Applications": "Reviewed",
+    "Registrar Review": "Registrar Review",
+    "Faculty's Review": "Faculty Review",
+    "Finalized Applications": "Approved",
+    "Waitlist": "Waitlisted",
+    "Denied": "Rejected"
+};
+
+export function ApplicationsTable({ title, applications }: ApplicationsTableProps) {
+  const [dialogState, setDialogState] = useState<DialogState | null>(null);
   const { toast } = useToast();
+  const pathname = usePathname();
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
-    setDialogState({ isOpen: true, studentName, studentId, destination });
+    const destinationStatus = statusMapping[destination];
+    if (destinationStatus) {
+        setDialogState({ isOpen: true, studentName, studentId, destination: destinationStatus });
+    }
   };
 
-  const handleConfirmMove = () => {
-    // In a real app, you'd update the backend here.
-    // For this demo, we'll just filter the student out of the current view.
-    setApplications(prev => prev.filter(app => app.studentId !== dialogState.studentId));
-    toast({
-      title: 'Student Moved',
-      description: `${dialogState.studentName} has been moved to ${dialogState.destination}.`,
-    });
-    setDialogState({ isOpen: false, studentName: '', studentId: '', destination: '' });
+  const handleConfirmMove = async () => {
+    if (!dialogState) return;
+
+    const result = await updateApplicationStatus(dialogState.studentId, dialogState.destination, pathname);
+
+    if (result.success) {
+        toast({
+            title: 'Student Moved',
+            description: `${dialogState.studentName} has been moved to ${dialogState.destination}.`,
+        });
+    } else {
+        toast({
+            title: 'Error',
+            description: result.message,
+            variant: 'destructive',
+        });
+    }
+    
+    setDialogState(null);
   };
   
   const moveOptions = [
+    "Incoming Applications",
+    "Mapped Applications",
     "Registrar Review",
     "Faculty's Review",
     "Finalized Applications",
     "Waitlist",
-    "Incoming Applications"
+    "Denied"
   ];
 
   return (
@@ -213,11 +241,11 @@ export function ApplicationsTable({ title, applications: initialApplications }: 
       </div>
 
       <MoveStudentDialog
-        isOpen={dialogState.isOpen}
-        onClose={() => setDialogState(prev => ({ ...prev, isOpen: false }))}
+        isOpen={dialogState?.isOpen || false}
+        onClose={() => setDialogState(null)}
         onConfirm={handleConfirmMove}
-        studentName={dialogState.studentName}
-        destination={dialogState.destination}
+        studentName={dialogState?.studentName || ''}
+        destination={dialogState?.destination || ''}
       />
     </>
   );

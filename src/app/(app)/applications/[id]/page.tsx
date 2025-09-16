@@ -1,4 +1,4 @@
-import { students, applications } from '@/lib/data';
+import { getStudentById, getApplicationByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -6,8 +6,8 @@ import { Upload } from 'lucide-react';
 import Link from 'next/link';
 
 export default function StudentProfilePage({ params }: { params: { id: string } }) {
-  const student = students.find((s) => s.id === params.id);
-  const application = applications.find((a) => a.studentId === params.id);
+  const student = getStudentById(params.id);
+  const application = getApplicationByStudentId(params.id);
 
   if (!student || !application) {
     notFound();

@@ -1,4 +1,4 @@
-import { students, applications } from '@/lib/data';
+import { getStudentById, getApplicationByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { TranscriptUploader } from '@/components/transcript-uploader';
 import Link from 'next/link';
@@ -6,8 +6,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function UploadTranscriptPage({ params }: { params: { id: string } }) {
-  const student = students.find((s) => s.id === params.id);
-  const application = applications.find((a) => a.studentId === params.id);
+  const student = getStudentById(params.id);
+  const application = getApplicationByStudentId(params.id);
 
   if (!student || !application) {
     notFound();

@@ -3,8 +3,11 @@
 import { z } from 'zod';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { intelligentTranscriptTagging } from '@/ai/flows/intelligent-transcript-tagging';
 import type { IntelligentTranscriptTaggingOutput } from '@/ai/flows/intelligent-transcript-tagging';
+import type { ApplicationStatus } from './definitions';
+import { updateApplicationStatus as updateStatus } from './data';
 
 const loginSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -57,5 +60,23 @@ export async function tagTranscript(studentName: string, studentEmail: string, a
   } catch (error) {
     console.error('Error in transcript tagging AI flow:', error);
     throw new Error('Failed to tag transcript. Please try again.');
+  }
+}
+
+export async function updateApplicationStatus(studentId: string, status: ApplicationStatus, currentPath: string) {
+  try {
+    updateStatus(studentId, status);
+    revalidatePath(currentPath); // Revalidate the current page
+    revalidatePath('/applications'); // Also revalidate other pages just in case
+    revalidatePath('/registrar-review');
+    revalidatePath('/faculty-review');
+    revalidatePath('/finalized-applications');
+    revalidatePath('/waitlist');
+    revalidatePath('/denied');
+    revalidatePath('/mapped-applications');
+    return { success: true, message: `Student status updated to ${status}` };
+  } catch (error) {
+    console.error('Failed to update application status:', error);
+    return { success: false, message: 'Failed to update status.' };
   }
 }
