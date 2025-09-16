@@ -1,4 +1,8 @@
+
 // src/lib/api.ts
+import { getCurrentUrl } from './config';
+
+const getApiUrl = (path: string) => `${getCurrentUrl()}/${path}`;
 
 async function fetchWithAuth(url: string, token: string, options: RequestInit = {}) {
     const headers = {
@@ -15,7 +19,7 @@ async function fetchWithAuth(url: string, token: string, options: RequestInit = 
 }
 
 export async function login(username: string, password: string): Promise<{ token: string }> {
-    const response = await fetch('https://tech.virtueanalytics.com/v-api/virtueAuth/login', {
+    const response = await fetch(getApiUrl('virtueAuth/login'), {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -34,13 +38,13 @@ export async function login(username: string, password: string): Promise<{ token
 }
 
 export async function getTokenStatus(token: string) {
-    return fetchWithAuth('https://tech.virtueanalytics.com/v-api/virtueAuth/tokenStatus', token);
+    return fetchWithAuth(getApiUrl('virtueAuth/tokenStatus'), token);
 }
 
 export async function getOrganisationDetails(orgId: string, token: string) {
-    return fetchWithAuth(`https://tech.virtueanalytics.com/v-api/organisation/${orgId}`, token);
+    return fetchWithAuth(getApiUrl(`organisation/${orgId}`), token);
 }
 
 export async function getUserProfile(userId: string, token: string) {
-    return fetchWithAuth(`https://tech.virtueanalytics.com/v-api/userProfile/${userId}`, token);
+    return fetchWithAuth(getApiUrl(`userProfile/${userId}`), token);
 }
