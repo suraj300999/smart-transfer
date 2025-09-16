@@ -2,23 +2,31 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Button } from './ui/button';
 import { Pencil } from 'lucide-react';
 
+type SemesterGrade = { s1: string | null; s2: string | null; };
+
 const gradeData = [
-    { subject: 'English', grade9: 'A', grade10: 'A', grade11: 'A', grade12: '-' },
-    { subject: 'Math', grade9: 'A', grade10: 'A', grade11: 'A', grade12: 'A' },
-    { subject: 'Science', grade9: 'A', grade10: 'A', grade11: 'A', grade12: 'A' },
-    { subject: 'Social Studies', grade9: 'A', grade10: 'A', grade11: 'A', grade12: '-' },
-    { subject: 'Foreign Language', grade9: '-', grade10: 'A', grade11: 'A', grade12: '-' },
-    { subject: 'AP IB Course', grade9: '-', grade10: '-', grade11: 'A', grade12: 'A' },
+    { subject: 'English', grade9: {s1: 'A', s2: 'B'}, grade10: {s1: 'A', s2: 'A'}, grade11: {s1: 'A', s2: null}, grade12: {s1: null, s2: null} },
+    { subject: 'Math', grade9: {s1: 'A', s2: 'A'}, grade10: {s1: 'A', s2: 'A'}, grade11: {s1: 'A', s2: 'A'}, grade12: {s1: 'A', s2: 'B'} },
+    { subject: 'Science', grade9: {s1: 'A', s2: 'A'}, grade10: {s1: 'A', s2: 'A'}, grade11: {s1: 'A', s2: 'A'}, grade12: {s1: 'A', s2: 'A'} },
+    { subject: 'Social Studies', grade9: {s1: 'A', s2: 'A'}, grade10: {s1: 'A', s2: 'A'}, grade11: {s1: 'A', s2: null}, grade12: {s1: null, s2: null} },
+    { subject: 'Foreign Language', grade9: {s1: null, s2: null}, grade10: {s1: 'A', s2: 'A'}, grade11: {s1: 'A', s2: 'A'}, grade12: {s1: null, s2: null} },
+    { subject: 'AP IB Course', grade9: {s1: null, s2: null}, grade10: {s1: null, s2: null}, grade11: {s1: 'A', s2: 'A'}, grade12: {s1: 'A', s2: 'B'} },
 ];
 
-function GradeCell({ grade }: { grade: string }) {
-    if (grade === '-') {
-        return <span className="text-muted-foreground">{grade}</span>;
+function GradeCell({ grade }: { grade: SemesterGrade }) {
+    const hasGrades = grade.s1 || grade.s2;
+
+    if (!hasGrades) {
+        return <span className="text-muted-foreground">-</span>;
     }
+
     return (
-        <div className="flex items-center justify-between">
-            <span>{grade}</span>
-            <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-primary">
+        <div className="flex items-center justify-between gap-4">
+            <div className="flex gap-4">
+                {grade.s1 && <span>S1: {grade.s1}</span>}
+                {grade.s2 && <span>S2: {grade.s2}</span>}
+            </div>
+            <Button variant="ghost" size="icon" className="h-7 w-7 text-muted-foreground hover:text-primary shrink-0">
                 <Pencil className="h-4 w-4" />
                 <span className="sr-only">Edit Grade</span>
             </Button>
