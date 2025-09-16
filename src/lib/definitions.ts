@@ -22,3 +22,23 @@ export type StudentApplication = {
   date: string;
   status: ApplicationStatus;
 };
+
+export type Course = {
+    name: string;
+    grade: string;
+    isAp?: boolean;
+};
+
+export type Semester = {
+    id: string;
+    name: string;
+    year: string;
+    courses: Course[];
+};
+
+export type Transcript = {
+    studentId: string;
+    gpa: number;
+    classRank: string;
+    semesters: Semester[];
+};

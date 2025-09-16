@@ -1,4 +1,4 @@
-import type { Student, StudentApplication, ApplicationStatus } from './definitions';
+import type { Student, StudentApplication, ApplicationStatus, Transcript } from './definitions';
 
 // In-memory store to simulate a database.
 let students: Student[] = [
@@ -23,6 +23,56 @@ let applications: StudentApplication[] = [
   { id: 'app_006260858', studentId: 'stu_008', date: '2023-10-05', status: 'Rejected' },
 ];
 
+let transcripts: Transcript[] = [
+    {
+        studentId: 'stu_001',
+        gpa: 3.87,
+        classRank: '14 / 137',
+        semesters: [
+            {
+                id: 'sem_s2_12_2425',
+                name: 'S2 - 12',
+                year: '2024-25',
+                courses: [
+                    { name: 'College Success', grade: 'A' },
+                    { name: 'AP Biology', grade: 'B', isAp: true },
+                    { name: 'Band IV', grade: 'A' },
+                    { name: 'Anatomy/Physiology', grade: 'A' },
+                    { name: 'Honors Pre Calculus', grade: 'B' },
+                    { name: 'AP English Literature', grade: 'B', isAp: true },
+                ]
+            },
+            {
+                id: 'sem_s1_12_2425',
+                name: 'S1 - 12',
+                year: '2024-25',
+                courses: [
+                    { name: 'College Success', grade: 'A' },
+                    { name: 'AP Biology', grade: 'B', isAp: true },
+                    { name: 'Band IV', grade: 'A' },
+                    { name: 'Anatomy/Physiology', grade: 'A' },
+                    { name: 'Honors Pre Calculus', grade: 'B' },
+                    { name: 'AP English Literature', grade: 'A', isAp: true },
+                ]
+            },
+            {
+                id: 'sem_s2_11_2324',
+                name: 'S2',
+                year: '2023-24',
+                courses: [
+                    { name: 'Chemistry', grade: 'A' },
+                    { name: 'Band III', grade: 'A' },
+                    { name: 'Survey of Business', grade: 'A' },
+                    { name: 'AP English Language', grade: 'A', isAp: true },
+                    { name: 'Spanish II', grade: 'A' },
+                    { name: 'Algebra II (honors)', grade: 'A' },
+                    { name: 'AP US Government', grade: 'A', isAp: true },
+                ]
+            }
+        ]
+    }
+]
+
 // Functions to interact with the in-memory store.
 export function getStudents() {
   return students;
@@ -38,6 +88,11 @@ export function getStudentById(id: string) {
 
 export function getApplicationByStudentId(studentId: string) {
     return applications.find(a => a.studentId === studentId);
+}
+
+export function getTranscriptByStudentId(studentId: string): Transcript | undefined {
+    // For now, return the first transcript for any student for demo purposes
+    return transcripts[0];
 }
 
 export function updateApplicationStatus(studentId: string, newStatus: ApplicationStatus) {

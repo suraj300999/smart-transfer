@@ -1,13 +1,19 @@
-import { getStudentById, getApplicationByStudentId } from '@/lib/data';
+import { getStudentById, getApplicationByStudentId, getTranscriptByStudentId, type Transcript } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { TranscriptUploader } from '@/components/transcript-uploader';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { TranscriptViewer } from '@/components/transcript-viewer';
 
 export default function UploadTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
   const application = getApplicationByStudentId(params.id);
+  const transcript = getTranscriptByStudentId(params.id);
 
   if (!student || !application) {
     notFound();
@@ -23,17 +29,73 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
     <div className="space-y-6">
       <div className="flex items-center gap-4">
         <Button asChild variant="outline" size="icon">
-            <Link href={`/applications/${params.id}`}>
+            <Link href={`/applications`}>
                 <ArrowLeft className="h-4 w-4" />
                 <span className="sr-only">Back</span>
             </Link>
         </Button>
         <div>
-            <h1 className="text-3xl font-bold tracking-tight">Upload Transcripts</h1>
-            <p className="text-muted-foreground mt-1">For {student.name} (ID: {application.id})</p>
+            <h1 className="text-xl font-bold tracking-tight text-muted-foreground">
+                <Link href="/applications" className="hover:underline">Incoming Application</Link>
+                <span className="mx-2">&gt;</span>
+                <span className="text-foreground">{student.name}</span>
+            </h1>
         </div>
       </div>
-      <TranscriptUploader studentInfo={studentInfo} />
+
+      <div className="bg-card border rounded-lg p-6 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="space-y-1">
+            <Label htmlFor="school-name">High School Name</Label>
+            <Input id="school-name" placeholder="High School Name" />
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="international">International</Label>
+            <Select defaultValue="no">
+              <SelectTrigger id="international">
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="no">No</SelectItem>
+                <SelectItem value="yes">Yes</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="space-y-1">
+            <Label htmlFor="affinity">Affinity</Label>
+            <Select defaultValue="counselor">
+              <SelectTrigger id="affinity">
+                <SelectValue placeholder="Select" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="counselor">Admissions Counselor</SelectItem>
+                <SelectItem value="alumni">Alumni</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <TranscriptUploader studentInfo={studentInfo} />
+        </div>
+        
+        <Tabs defaultValue="transcript">
+            <TabsList>
+                <TabsTrigger value="transcript">Transcript</TabsTrigger>
+                <TabsTrigger value="map">Map</TabsTrigger>
+                <TabsTrigger value="recalculate">Recalculate</TabsTrigger>
+                <TabsTrigger value="result">Result</TabsTrigger>
+            </TabsList>
+            <TabsContent value="transcript" className="pt-4">
+                <TranscriptViewer transcript={transcript} />
+            </TabsContent>
+        </Tabs>
+      </div>
+      
+      <div className="bg-primary text-primary-foreground rounded-lg px-6 py-3 flex justify-between items-center">
+        <div className="text-xs space-y-1">
+            <p>Created By: Org Admin, 9/10/2025, 5:17 PM</p>
+            <p>Last Modified By: Org Admin, 9/10/2025, 5:19 PM</p>
+        </div>
+        <Button variant="secondary">Next</Button>
+      </div>
     </div>
   );
 }
