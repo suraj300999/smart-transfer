@@ -31,7 +31,7 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
   const LogoComponent = logos[theme.logo] || null;
 
   return (
-    <div className="w-full max-w-sm">
+    <div className="w-full max-w-md">
       <form action={dispatch}>
         <Card>
           <CardContent className="p-8 space-y-6">
