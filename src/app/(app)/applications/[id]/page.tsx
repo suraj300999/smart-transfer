@@ -1,3 +1,5 @@
+
+import { use } from 'react';
 import { getStudentById, getApplicationByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -5,7 +7,8 @@ import { Button } from '@/components/ui/button';
 import { Upload } from 'lucide-react';
 import Link from 'next/link';
 
-export default function StudentProfilePage({ params }: { params: { id: string } }) {
+export default function StudentProfilePage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const student = getStudentById(params.id);
   const application = getApplicationByStudentId(params.id);
 

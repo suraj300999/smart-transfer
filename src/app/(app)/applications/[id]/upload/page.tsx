@@ -1,3 +1,5 @@
+
+import { use } from 'react';
 import { getStudentById, getApplicationByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -8,7 +10,8 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { FileDropzone } from '@/components/file-dropzone';
 
-export default function UploadTranscriptPage({ params }: { params: { id: string } }) {
+export default function UploadTranscriptPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const student = getStudentById(params.id);
   const application = getApplicationByStudentId(params.id);
 
