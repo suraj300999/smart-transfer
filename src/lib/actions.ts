@@ -45,7 +45,7 @@ export async function login(prevState: LoginState, formData: FormData): Promise<
 
 export async function logout() {
   cookies().delete('auth_session');
-  redirect('/login');
+  redirect('/lyon/login');
 }
 
 export async function tagTranscript(studentName: string, studentEmail: string, applicationId: string, transcriptDataUri: string): Promise<IntelligentTranscriptTaggingOutput> {
