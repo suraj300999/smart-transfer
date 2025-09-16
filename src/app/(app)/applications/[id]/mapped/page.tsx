@@ -1,7 +1,7 @@
 import { getStudentById, getApplicationByStudentId, getTranscriptByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Download, FileText, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -78,13 +78,27 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
         </div>
         
         <Tabs defaultValue="transcript">
-            <div className="border-b">
+            <div className="border-b flex items-center justify-between">
                 <TabsList>
                     <TabsTrigger value="transcript">Transcript</TabsTrigger>
                     <TabsTrigger value="map">Map</TabsTrigger>
                     <TabsTrigger value="recalculate">Recalculate</TabsTrigger>
                     <TabsTrigger value="result">Result</TabsTrigger>
                 </TabsList>
+                <div className="flex items-center gap-4">
+                    <Button variant="ghost" size="sm" className="text-green-600 hover:text-green-700">
+                        <Download className="mr-2 h-4 w-4" />
+                        Export CSV
+                    </Button>
+                     <Button variant="ghost" size="sm" className="text-red-600 hover:text-red-700">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Download PDF
+                    </Button>
+                     <Button variant="ghost" size="sm" className="text-blue-600 hover:text-blue-700">
+                        <Share2 className="mr-2 h-4 w-4" />
+                        Share
+                    </Button>
+                </div>
             </div>
             <TabsContent value="transcript" className="mt-6">
                 <TranscriptViewer transcript={transcript} />
