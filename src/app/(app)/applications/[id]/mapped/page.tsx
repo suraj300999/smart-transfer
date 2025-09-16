@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { use, useState } from 'react';
 import { getStudentById, getApplicationByStudentId, getTranscriptByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -16,7 +16,8 @@ import { TranscriptUploader } from '@/components/transcript-uploader';
 import { GradeSummaryTable } from '@/components/grade-summary-table';
 import { ShareReportDialog } from '@/components/share-report-dialog';
 
-export default function MappedTranscriptPage({ params }: { params: { id: string } }) {
+export default function MappedTranscriptPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
+  const params = use(paramsPromise);
   const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
 
   const student = getStudentById(params.id);
