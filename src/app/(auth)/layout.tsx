@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         data-ai-hint="abstract blue"
       ></div>
       <div className="absolute inset-0 bg-primary/40"></div>
-      <div className="relative z-10 w-full">
+      <div className="relative z-10 w-full flex justify-center">
         {children}
       </div>
     </main>
