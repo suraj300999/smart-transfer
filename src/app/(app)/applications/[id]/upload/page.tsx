@@ -1,4 +1,4 @@
-import { getStudentById, getApplicationByStudentId, getTranscriptByStudentId } from '@/lib/data';
+import { getStudentById, getApplicationByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
@@ -6,13 +6,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { TranscriptViewer } from '@/components/transcript-viewer';
 import { FileDropzone } from '@/components/file-dropzone';
 
 export default function UploadTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
   const application = getApplicationByStudentId(params.id);
-  const transcript = getTranscriptByStudentId(params.id);
 
   if (!student || !application) {
     notFound();
@@ -68,14 +66,10 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
           </div>
         </div>
         
-        {transcript ? (
-          <TranscriptViewer transcript={transcript} />
-        ) : (
-          <div className="text-center py-8">
-              <h2 className="text-lg font-semibold text-primary mb-4">Upload Award Letters</h2>
-              <FileDropzone />
-          </div>
-        )}
+        <div className="text-center py-8">
+            <h2 className="text-lg font-semibold text-primary mb-4">Upload Award Letters</h2>
+            <FileDropzone />
+        </div>
       </div>
     </div>
   );
