@@ -90,7 +90,7 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
                 <TranscriptViewer transcript={transcript} />
             </TabsContent>
             <TabsContent value="map" className="mt-6">
-                <FileDropzone title="Upload Transcript" />
+               <p className="text-center text-muted-foreground">Map content goes here.</p>
             </TabsContent>
         </Tabs>
 
