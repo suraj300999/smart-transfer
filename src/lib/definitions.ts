@@ -7,9 +7,11 @@ export type Student = {
   counselor: string;
 };
 
+export type ApplicationStatus = 'Pending' | 'Reviewed' | 'Approved' | 'Rejected' | 'Waitlisted' | 'Registrar Review' | 'Faculty Review';
+
 export type StudentApplication = {
   id: string;
   studentId: string;
   date: string;
-  status: 'Pending' | 'Reviewed' | 'Approved' | 'Rejected';
+  status: ApplicationStatus;
 };
