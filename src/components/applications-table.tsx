@@ -97,6 +97,8 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
     "Denied"
   ];
 
+  const hasApplications = applications.length > 0;
+
   return (
     <>
       <div className="space-y-4">
@@ -171,75 +173,83 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {applications.map((app) => (
-                    <TableRow key={app.id}>
-                      <TableCell className="font-medium">
-                        <Button variant="link" className="p-0 h-auto" onClick={() => setSelectedApplication(app)}>
-                            {app.id.replace('app_', '')}
-                        </Button>
-                      </TableCell>
-                       <TableCell>
-                        <Link href={`/applications/${app.studentId}`} className="text-primary hover:underline">
-                          {app.firstName}
-                        </Link>
-                      </TableCell>
-                      <TableCell>{app.lastName}</TableCell>
-                      <TableCell>{app.act || '-'}</TableCell>
-                      <TableCell>{app.gpa || '-'}</TableCell>
-                      <TableCell>
-                        {app.status === 'Reviewed' ? (
-                          <Badge variant="accent" className="bg-accent/10 text-accent-foreground border-accent/20">
-                            <CheckCircle className="mr-2 h-4 w-4 text-accent" />
-                            Mapped
-                          </Badge>
-                        ) : (
-                          <Button variant="outline" size="sm" asChild>
-                            <Link href={`/applications/${app.studentId}/upload`}>Map</Link>
+                  {hasApplications ? (
+                    applications.map((app) => (
+                      <TableRow key={app.id}>
+                        <TableCell className="font-medium">
+                          <Button variant="link" className="p-0 h-auto" onClick={() => setSelectedApplication(app)}>
+                              {app.id.replace('app_', '')}
                           </Button>
-                        )}
-                      </TableCell>
-                      <TableCell>{app.counselor}</TableCell>
-                      <TableCell className="text-center">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon">
-                                <MoreHorizontal className="h-4 w-4" />
+                        </TableCell>
+                        <TableCell>
+                          <Link href={`/applications/${app.studentId}`} className="text-primary hover:underline">
+                            {app.firstName}
+                          </Link>
+                        </TableCell>
+                        <TableCell>{app.lastName}</TableCell>
+                        <TableCell>{app.act || '-'}</TableCell>
+                        <TableCell>{app.gpa || '-'}</TableCell>
+                        <TableCell>
+                          {app.status === 'Reviewed' ? (
+                            <Badge variant="accent" className="bg-accent/10 text-accent-foreground border-accent/20">
+                              <CheckCircle className="mr-2 h-4 w-4 text-accent" />
+                              Mapped
+                            </Badge>
+                          ) : (
+                            <Button variant="outline" size="sm" asChild>
+                              <Link href={`/applications/${app.studentId}/upload`}>Map</Link>
                             </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem asChild>
-                                <Link href={`/applications/${app.studentId}`}>View Student</Link>
-                            </DropdownMenuItem>
-                             <DropdownMenuSub>
-                                <DropdownMenuSubTrigger>Move to...</DropdownMenuSubTrigger>
-                                <DropdownMenuPortal>
-                                    <DropdownMenuSubContent>
-                                        {moveOptions.map(option => (
-                                            <DropdownMenuItem key={option} onClick={() => handleMoveClick(app.studentName, app.studentId, option)}>
-                                                {option}
-                                            </DropdownMenuItem>
-                                        ))}
-                                    </DropdownMenuSubContent>
-                                </DropdownMenuPortal>
-                            </DropdownMenuSub>
-                            <DropdownMenuItem>Approve</DropdownMenuItem>
-                            <DropdownMenuItem>Reject</DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </TableCell>
+                          )}
+                        </TableCell>
+                        <TableCell>{app.counselor}</TableCell>
+                        <TableCell className="text-center">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                  <MoreHorizontal className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuItem asChild>
+                                  <Link href={`/applications/${app.studentId}`}>View Student</Link>
+                              </DropdownMenuItem>
+                              <DropdownMenuSub>
+                                  <DropdownMenuSubTrigger>Move to...</DropdownMenuSubTrigger>
+                                  <DropdownMenuPortal>
+                                      <DropdownMenuSubContent>
+                                          {moveOptions.map(option => (
+                                              <DropdownMenuItem key={option} onClick={() => handleMoveClick(app.studentName, app.studentId, option)}>
+                                                  {option}
+                                              </DropdownMenuItem>
+                                          ))}
+                                      </DropdownMenuSubContent>
+                                  </DropdownMenuPortal>
+                              </DropdownMenuSub>
+                              <DropdownMenuItem>Approve</DropdownMenuItem>
+                              <DropdownMenuItem>Reject</DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                        <TableCell colSpan={8} className="h-24 text-center">
+                            No applications found.
+                        </TableCell>
                     </TableRow>
-                  ))}
+                  )}
                 </TableBody>
               </Table>
             </div>
           </CardContent>
           <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
-              <span>1 - {applications.length} of {applications.length}</span>
+              <span>{hasApplications ? '1' : '0'} - {applications.length} of {applications.length}</span>
               <div className="flex items-center space-x-1">
-                  <Button variant="outline" size="icon" className="h-8 w-8">
+                  <Button variant="outline" size="icon" className="h-8 w-8" disabled={!hasApplications}>
                       &lt;
                   </Button>
-                  <Button variant="outline" size="icon" className="h-8 w-8">
+                  <Button variant="outline" size="icon" className="h-8 w-8" disabled={!hasApplications}>
                       &gt;
                   </Button>
               </div>
