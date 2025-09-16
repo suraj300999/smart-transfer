@@ -1,15 +1,13 @@
-import { getStudentById, getApplicationByStudentId, getTranscriptByStudentId, type Transcript } from '@/lib/data';
+import { getStudentById, getApplicationByStudentId, getTranscriptByStudentId } from '@/lib/data';
 import { notFound } from 'next/navigation';
-import { TranscriptUploader } from '@/components/transcript-uploader';
 import Link from 'next/link';
-import { ArrowLeft, ChevronDown } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TranscriptViewer } from '@/components/transcript-viewer';
-import { AwardLetterUploader } from '@/components/award-letter-uploader';
+import { FileDropzone } from '@/components/file-dropzone';
 
 export default function UploadTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
@@ -19,12 +17,6 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
   if (!student || !application) {
     notFound();
   }
-
-  const studentInfo = {
-    name: student.name,
-    email: student.email,
-    applicationId: application.id,
-  };
 
   return (
     <div className="space-y-6">
@@ -45,7 +37,7 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
       </div>
 
       <div className="bg-card border rounded-lg p-6 space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1">
             <Label htmlFor="school-name">High School Name</Label>
             <Input id="school-name" placeholder="High School Name" />
@@ -74,31 +66,16 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
               </SelectContent>
             </Select>
           </div>
-          <div className="flex items-end gap-2">
-            <TranscriptUploader studentInfo={studentInfo} />
-            <AwardLetterUploader />
-          </div>
         </div>
         
-        <Tabs defaultValue="transcript">
-            <TabsList>
-                <TabsTrigger value="transcript">Transcript</TabsTrigger>
-                <TabsTrigger value="map">Map</TabsTrigger>
-                <TabsTrigger value="recalculate">Recalculate</TabsTrigger>
-                <TabsTrigger value="result">Result</TabsTrigger>
-            </TabsList>
-            <TabsContent value="transcript" className="pt-4">
-                <TranscriptViewer transcript={transcript} />
-            </TabsContent>
-        </Tabs>
-      </div>
-      
-      <div className="bg-primary text-primary-foreground rounded-lg px-6 py-3 flex justify-between items-center">
-        <div className="text-xs space-y-1">
-            <p>Created By: Org Admin, 9/10/2025, 5:17 PM</p>
-            <p>Last Modified By: Org Admin, 9/10/2025, 5:19 PM</p>
-        </div>
-        <Button variant="secondary">Next</Button>
+        {transcript ? (
+          <TranscriptViewer transcript={transcript} />
+        ) : (
+          <div className="text-center py-8">
+              <h2 className="text-lg font-semibold text-primary mb-4">Upload Award Letters</h2>
+              <FileDropzone />
+          </div>
+        )}
       </div>
     </div>
   );
