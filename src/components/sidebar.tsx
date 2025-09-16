@@ -20,8 +20,15 @@ import {
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
 import { useState } from 'react';
+import { Badge } from './ui/badge';
 
-const navItems = [
+type NavItem = {
+  href: string;
+  label: string;
+  icon: React.ElementType;
+};
+
+const navItems: NavItem[] = [
   { href: '/', label: 'Home', icon: Home },
   { href: '/applications', label: 'Incoming Applications', icon: FileText },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
@@ -32,7 +39,11 @@ const navItems = [
   { href: '/denied', label: 'Denied', icon: Ban },
 ];
 
-function SidebarContent() {
+type SidebarContentProps = {
+  counts: Record<string, number>;
+};
+
+function SidebarContent({ counts }: SidebarContentProps) {
   const pathname = usePathname();
   return (
     <>
@@ -55,12 +66,19 @@ function SidebarContent() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                    'flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-muted',
+                    'flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-muted',
                     (pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href))) && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
                     )}
                 >
-                    <item.icon className="h-5 w-5" />
-                    {item.label}
+                    <div className="flex items-center gap-3">
+                        <item.icon className="h-5 w-5" />
+                        {item.label}
+                    </div>
+                    {item.label !== 'Home' && counts[item.label] > 0 && (
+                        <Badge variant="secondary" className="px-2 py-0.5 text-xs font-semibold">
+                            {counts[item.label]}
+                        </Badge>
+                    )}
                 </Link>
                 ))}
             </nav>
@@ -78,15 +96,19 @@ function SidebarContent() {
   )
 }
 
-export function AppSidebar() {
+type SidebarProps = {
+  counts: Record<string, number>;
+};
+
+export function AppSidebar({ counts }: SidebarProps) {
   return (
     <aside className="hidden w-64 flex-col border-r bg-card p-4 text-card-foreground md:flex">
-      <SidebarContent />
+      <SidebarContent counts={counts} />
     </aside>
   );
 }
 
-export function MobileSidebar() {
+export function MobileSidebar({ counts }: SidebarProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -98,7 +120,7 @@ export function MobileSidebar() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-64 p-4 flex flex-col">
-        <SidebarContent />
+        <SidebarContent counts={counts} />
       </SheetContent>
     </Sheet>
   )
