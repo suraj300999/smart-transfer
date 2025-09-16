@@ -192,8 +192,10 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                         <TableCell>
                           {app.status === 'Reviewed' ? (
                             <Badge variant="accent" className="bg-accent/10 text-accent-foreground border-accent/20">
-                              <CheckCircle className="mr-2 h-4 w-4 text-accent" />
-                              Mapped
+                              <Link href={`/applications/${app.studentId}/mapped`}>
+                                <CheckCircle className="mr-2 h-4 w-4 text-accent" />
+                                Mapped
+                              </Link>
                             </Badge>
                           ) : (
                             <Button variant="outline" size="sm" asChild>
@@ -244,7 +246,7 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
             </div>
           </CardContent>
           <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
-              <span>{hasApplications ? '1' : '0'} - {applications.length} of {applications.length}</span>
+              <span>{hasApplications ? `1 - ${applications.length}`: '0'} of {applications.length}</span>
               <div className="flex items-center space-x-1">
                   <Button variant="outline" size="icon" className="h-8 w-8" disabled={!hasApplications}>
                       &lt;

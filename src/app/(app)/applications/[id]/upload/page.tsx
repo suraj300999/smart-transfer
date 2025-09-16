@@ -67,7 +67,7 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
         </div>
         
         <div className="text-center py-8">
-            <h2 className="text-lg font-semibold text-primary mb-4">Upload Award Letters</h2>
+            <h2 className="text-lg font-semibold text-primary mb-4">Upload Transcript</h2>
             <FileDropzone />
         </div>
       </div>
