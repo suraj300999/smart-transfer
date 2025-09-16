@@ -4,9 +4,17 @@ import { useState, useRef } from 'react';
 import type { ChangeEvent } from 'react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { X, File as FileIcon, ChevronDown } from 'lucide-react';
+import { X, ChevronDown } from 'lucide-react';
 import { Label } from './ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { FileDropzone } from './file-dropzone';
 
 type StudentInfo = {
   name: string;
@@ -21,6 +29,7 @@ type UploadedFile = {
 }
 
 const initialFiles: UploadedFile[] = [
+    { name: 'Transcript_Lindsey_Emily', date: '2025-08-19' },
     { name: '2025-08-19 at 4.12.59 PM.jpeg', date: '2025-08-19' },
     { name: 'Resume (5).pdf', analysis: '5 analyses', date: '2025-08-20' },
     { name: 'Transcript - Official Final - Allen', date: '2025-08-21' },
@@ -29,7 +38,7 @@ const initialFiles: UploadedFile[] = [
 
 export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }) {
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>(initialFiles);
-  const [selectedFile, setSelectedFile] = useState<UploadedFile>(initialFiles[0]);
+  const [selectedFile, setSelectedFile] = useState<UploadedFile | null>(initialFiles[0] || null);
   const [isOpen, setIsOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
@@ -49,22 +58,20 @@ export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }
 
   const removeFile = (e: React.MouseEvent, fileName: string) => {
     e.stopPropagation();
-    setUploadedFiles(prev => prev.filter(f => f.name !== fileName));
-    if (selectedFile.name === fileName && uploadedFiles.length > 1) {
-      setSelectedFile(uploadedFiles.filter(f => f.name !== fileName)[0]);
-    } else if (uploadedFiles.length <= 1) {
-      // @ts-ignore
-      setSelectedFile(null);
+    const newFiles = uploadedFiles.filter(f => f.name !== fileName);
+    setUploadedFiles(newFiles);
+    if (selectedFile?.name === fileName) {
+      setSelectedFile(newFiles[0] || null);
     }
   };
 
   return (
-    <div className="space-y-1 flex-1">
-      <Label htmlFor="transcript-upload">Upload Transcript(s)</Label>
+    <div className="space-y-1">
+      <Label htmlFor="transcript-upload">Upload Transcript</Label>
       <div className="flex items-center gap-2">
         <Popover open={isOpen} onOpenChange={setIsOpen}>
           <PopoverTrigger asChild>
-            <Button variant="outline" className="w-full justify-between">
+            <Button variant="outline" className="w-full justify-between flex-1">
               <span>{selectedFile?.name || 'Select a file'}</span>
               <ChevronDown className="h-4 w-4" />
             </Button>
@@ -92,6 +99,19 @@ export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }
             </ul>
           </PopoverContent>
         </Popover>
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button>Add more</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-xl">
+                <DialogHeader>
+                    <DialogTitle className="text-center text-lg font-semibold text-primary">
+                        Upload Transcript
+                    </DialogTitle>
+                </DialogHeader>
+                <FileDropzone />
+            </DialogContent>
+        </Dialog>
 
         <input 
           ref={fileInputRef}
