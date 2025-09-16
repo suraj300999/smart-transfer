@@ -92,6 +92,53 @@ export async function handleLoginSuccess() {
     redirect('/');
 }
 
+export async function revalidateSession(): Promise<{ userData: any | null }> {
+    const token = cookies().get('auth_token')?.value;
+
+    if (!token) {
+        return { userData: null };
+    }
+
+    try {
+        const tokenStatus = await getTokenStatus(token);
+        if (!tokenStatus || !tokenStatus.orgRef?.id || !tokenStatus.userRef?.id) {
+            // Clear cookie if token is invalid
+            cookies().delete('auth_token');
+            return { userData: null };
+        }
+        
+        const [orgDetails, userDetails] = await Promise.all([
+            getOrganisationDetails(tokenStatus.orgRef.id, token),
+            getUserProfile(tokenStatus.userRef.id, token)
+        ]);
+
+        const userData = {
+            token: token,
+            userId: tokenStatus.userRef.id,
+            username: tokenStatus.username,
+            orgRef: tokenStatus.orgRef,
+            role: userDetails.type,
+            name: userDetails.fullName,
+            firstName: userDetails.firstName,
+            lastName: userDetails.lastName,
+            roles: userDetails.roles,
+            email: userDetails.email,
+            orgAccessKeyword: orgDetails.accessKeyword,
+            sponsoredIpedsId: orgDetails.ipedsId,
+            extraData: userDetails.extraData,
+            logo: orgDetails.uiConfig.logoId,
+            department: userDetails.extraData?.department,
+        };
+
+        return { userData };
+    } catch (error) {
+        console.error("Session revalidation failed:", error);
+        // Clear cookie if there's an error validating it
+        cookies().delete('auth_token');
+        return { userData: null };
+    }
+}
+
 
 export async function logout() {
   cookies().delete('auth_token');

@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { StoreProvider } from './store-provider';
+import { SessionProvider } from '@/components/session-provider';
 
 export const metadata: Metadata = {
   title: 'VAST Navigator',
@@ -22,8 +23,10 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background">
         <StoreProvider>
-          {children}
-          <Toaster />
+          <SessionProvider>
+            {children}
+            <Toaster />
+          </SessionProvider>
         </StoreProvider>
       </body>
     </html>
