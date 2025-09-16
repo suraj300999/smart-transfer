@@ -1,7 +1,10 @@
+
 import { AppSidebar, MobileSidebar } from '@/components/sidebar';
 import { UserCircle } from 'lucide-react';
 import { getApplications } from '@/lib/data';
 import type { ApplicationStatus } from '@/lib/definitions';
+import { logout } from '@/lib/actions';
+import { Button } from '@/components/ui/button';
 
 type StatusCounts = Record<ApplicationStatus, number>;
 
@@ -28,7 +31,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <div className="flex flex-col flex-1">
         <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b bg-card px-4 sm:px-6 md:justify-end">
           <MobileSidebar counts={navCounts} />
-          <UserCircle className="h-8 w-8 text-muted-foreground" />
+          <form action={logout}>
+            <Button type="submit" variant="ghost" size="icon" aria-label="Logout">
+              <UserCircle className="h-8 w-8 text-muted-foreground" />
+            </Button>
+          </form>
         </header>
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           {children}
