@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TranscriptViewer } from '@/components/transcript-viewer';
 import { TranscriptUploader } from '@/components/transcript-uploader';
+import { GradeSummaryTable } from '@/components/grade-summary-table';
 
 export default function MappedTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
@@ -89,7 +90,7 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
                 <TranscriptViewer transcript={transcript} />
             </TabsContent>
             <TabsContent value="map" className="mt-6">
-               <p className="text-center text-muted-foreground">Mapping functionality will be available here.</p>
+               <GradeSummaryTable />
             </TabsContent>
         </Tabs>
 
