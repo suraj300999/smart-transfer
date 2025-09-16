@@ -7,9 +7,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { TranscriptUploader } from '@/components/transcript-uploader';
 import { TranscriptViewer } from '@/components/transcript-viewer';
 import { FileDropzone } from '@/components/file-dropzone';
+import { AwardLetterUploader } from '@/components/award-letter-uploader';
 
 export default function MappedTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
@@ -45,7 +45,7 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
       </div>
 
       <div className="bg-card border rounded-lg p-6 space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
           <div className="space-y-1">
             <Label htmlFor="school-name">High School Name</Label>
             <Input id="school-name" placeholder="High School Name" />
@@ -74,7 +74,7 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
               </SelectContent>
             </Select>
           </div>
-          <TranscriptUploader studentInfo={studentInfo} />
+          <AwardLetterUploader />
         </div>
         
         <Tabs defaultValue="transcript">
@@ -90,7 +90,7 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
                 <TranscriptViewer transcript={transcript} />
             </TabsContent>
             <TabsContent value="map" className="mt-6">
-               <p className="text-center text-muted-foreground">Map content goes here.</p>
+                <FileDropzone title="Upload Transcript" />
             </TabsContent>
         </Tabs>
 
