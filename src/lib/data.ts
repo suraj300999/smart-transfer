@@ -57,7 +57,7 @@ let transcripts: Transcript[] = [
             },
             {
                 id: 'sem_s2_11_2324',
-                name: 'S2',
+                name: 'S2 - 11',
                 year: '2023-24',
                 courses: [
                     { name: 'Chemistry', grade: 'A' },
@@ -67,6 +67,42 @@ let transcripts: Transcript[] = [
                     { name: 'Spanish II', grade: 'A' },
                     { name: 'Algebra II (honors)', grade: 'A' },
                     { name: 'AP US Government', grade: 'A', isAp: true },
+                ]
+            },
+             {
+                id: 'sem_s1_11_2324',
+                name: 'S1 - 11',
+                year: '2023-24',
+                courses: [
+                    { name: 'Chemistry', grade: 'B' },
+                    { name: 'Band III', grade: 'A' },
+                    { name: 'Survey of Business', grade: 'A' },
+                    { name: 'AP English Language', grade: 'B', isAp: true },
+                    { name: 'Spanish II', grade: 'A' },
+                    { name: 'Algebra II (honors)', grade: 'B' },
+                    { name: 'AP US Government', grade: 'A', isAp: true },
+                ]
+            },
+             {
+                id: 'sem_s2_10_2223',
+                name: 'S2 - 10',
+                year: '2022-23',
+                courses: [
+                    { name: 'World History', grade: 'A' },
+                    { name: 'Geometry', grade: 'A' },
+                    { name: 'English 10', grade: 'B' },
+                    { name: 'Biology', grade: 'A' },
+                ]
+            },
+            {
+                id: 'sem_s1_10_2223',
+                name: 'S1 - 10',
+                year: '2022-23',
+                courses: [
+                    { name: 'World History', grade: 'A' },
+                    { name: 'Geometry', grade: 'B' },
+                    { name: 'English 10', grade: 'A' },
+                    { name: 'Biology', grade: 'A' },
                 ]
             }
         ]
