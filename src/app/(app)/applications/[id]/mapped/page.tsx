@@ -8,7 +8,6 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TranscriptViewer } from '@/components/transcript-viewer';
-import { FileDropzone } from '@/components/file-dropzone';
 import { TranscriptUploader } from '@/components/transcript-uploader';
 
 export default function MappedTranscriptPage({ params }: { params: { id: string } }) {
@@ -90,7 +89,7 @@ export default function MappedTranscriptPage({ params }: { params: { id: string 
                 <TranscriptViewer transcript={transcript} />
             </TabsContent>
             <TabsContent value="map" className="mt-6">
-                <FileDropzone title="Upload Transcript" />
+               <p className="text-center text-muted-foreground">Mapping functionality will be available here.</p>
             </TabsContent>
         </Tabs>
 
