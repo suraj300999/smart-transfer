@@ -38,14 +38,14 @@ export function TranscriptViewer({ transcript }: { transcript: Transcript | unde
                     <div className="divide-y">
                         <div className="grid grid-cols-3 px-3 py-2 font-semibold bg-muted/20">
                            <div className="col-span-2">Course</div>
-                           <div>Grade</div>
+                           <div className="text-right">Grade</div>
                         </div>
                         {semester.courses.map(course => (
                             <div key={course.name} className="grid grid-cols-3 px-3 py-2 text-sm">
                                 <div className={cn("col-span-2", course.isAp && "text-orange-500")}>
                                     {course.isAp ? `*${course.name}` : course.name}
                                 </div>
-                                <div>{course.grade}</div>
+                                <div className="text-right">{course.grade}</div>
                             </div>
                         ))}
                     </div>
