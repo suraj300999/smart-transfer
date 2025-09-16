@@ -59,8 +59,8 @@ export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }
   };
 
   return (
-    <div className="space-y-1">
-      <Label htmlFor="transcript-upload">Upload Transcript</Label>
+    <div className="space-y-1 flex-1">
+      <Label htmlFor="transcript-upload">Upload Transcript(s)</Label>
       <div className="flex items-center gap-2">
         <Popover open={isOpen} onOpenChange={setIsOpen}>
           <PopoverTrigger asChild>
@@ -93,7 +93,6 @@ export function TranscriptUploader({ studentInfo }: { studentInfo: StudentInfo }
           </PopoverContent>
         </Popover>
 
-        <Button onClick={() => fileInputRef.current?.click()}>Add more</Button>
         <input 
           ref={fileInputRef}
           type="file" 

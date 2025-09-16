@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TranscriptViewer } from '@/components/transcript-viewer';
+import { AwardLetterUploader } from '@/components/award-letter-uploader';
 
 export default function UploadTranscriptPage({ params }: { params: { id: string } }) {
   const student = getStudentById(params.id);
@@ -73,7 +74,10 @@ export default function UploadTranscriptPage({ params }: { params: { id: string 
               </SelectContent>
             </Select>
           </div>
-          <TranscriptUploader studentInfo={studentInfo} />
+          <div className="flex items-end gap-2">
+            <TranscriptUploader studentInfo={studentInfo} />
+            <AwardLetterUploader />
+          </div>
         </div>
         
         <Tabs defaultValue="transcript">
