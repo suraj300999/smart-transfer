@@ -32,7 +32,7 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: '/', label: 'Home', icon: Home },
+  { href: '/home', label: 'Home', icon: Home },
   { href: '/applications', label: 'Incoming Applications', icon: Network },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
   { href: '/registrar-review', label: 'Registrar Review', icon: Map },

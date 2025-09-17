@@ -9,7 +9,7 @@ export default function RootPage() {
   if (authToken) {
     // Redirect authenticated users to the main app dashboard.
     // The (app) group handles the layout with the sidebar.
-    redirect('/');
+    redirect('/home');
   } else {
     // Redirect unauthenticated users to the login page.
     redirect('/lyon/login');
