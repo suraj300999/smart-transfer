@@ -7,7 +7,7 @@ import { useAppSelector } from '@/lib/redux/hooks';
 import type { ApiApplication, ApplicationStatus, HydratedApplication } from '@/lib/definitions';
 
 const STATUS: ApplicationStatus = 'Faculty Review';
-const API_STATUS = 'faculty';
+const API_STATUS = 'waitlist';
 
 const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): HydratedApplication[] => {
   return data.map(app => ({

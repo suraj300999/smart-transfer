@@ -22,7 +22,7 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
     "admissible": "Approved",
     "review-eop": "Waitlisted",
     "denied": "Rejected",
-    "waitlist": "Waitlisted",
+    "waitlist": "Faculty Review",
 };
 
 const applicationsSlice = createSlice({
