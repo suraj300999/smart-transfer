@@ -64,7 +64,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
           hasFetchedData.current = true; // Mark as fetched
           for (const status of ALL_STATUSES) {
               searchStudentApplications({
-                  organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0" },
+                  organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
                   admissionStatus: status,
                   pagination: { pageNo: 0, totalSize: 0 },
               });

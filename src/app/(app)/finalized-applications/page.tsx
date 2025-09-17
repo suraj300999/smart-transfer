@@ -29,7 +29,7 @@ export default function FinalizedApplicationsPage() {
 
  const handleFilterChange = (filters: { collegeStream?: string } = {}) => {
     searchStudentApplications({
-      organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0" },
+      organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
       admissionStatus: API_STATUS,
       collegeStream: filters.collegeStream,
       pagination: { pageNo: 0, totalSize: 0 },
