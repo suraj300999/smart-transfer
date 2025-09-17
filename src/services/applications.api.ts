@@ -1,3 +1,4 @@
+
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { getCurrentUrl } from '@/lib/config';
 import type { RootState } from "@/lib/redux/store";
@@ -31,7 +32,7 @@ export const applicationsApi = createApi({
     }
   }),
   endpoints: (builder) => ({
-    searchStudentApplications: builder.query<{ content: ApiApplication[] }, SearchPayload>({
+    searchStudentApplications: builder.query<ApiApplication[], SearchPayload>({
       query: (body: SearchPayload) => {
         return {
           url: "/search",
@@ -42,7 +43,8 @@ export const applicationsApi = createApi({
       async onQueryStarted(arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          dispatch(setData({ status: arg.admissionStatus, data: data.content }));
+          // The API returns an array directly, so we use `data` instead of `data.content`
+          dispatch(setData({ status: arg.admissionStatus, data: data }));
         } catch (error) {
           console.error('Failed to fetch and set applications', error);
         }
