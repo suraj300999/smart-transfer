@@ -5,8 +5,8 @@ import { StoreProvider } from '@/lib/redux/provider';
 import { SessionProvider } from '@/components/session-provider';
 
 export const metadata: Metadata = {
-  title: 'Basketball Session Planner',
-  description: 'Create and manage basketball practice plans.',
+  title: 'VAST by Virtue Analytics',
+  description: 'Virtue Analytics Smart Transcripts (VAST) Navigator',
 };
 
 export default function RootLayout({
