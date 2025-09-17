@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
 import { getApplicationCounts } from '@/lib/data';
 import { AppSidebar, MobileSidebar } from '@/components/pages/sidebar';
+import { UserNav } from '@/components/pages/user-nav';
 
 
 export default function AppLayout({
@@ -25,6 +26,9 @@ export default function AppLayout({
       <div className="flex flex-col flex-1">
          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
             <MobileSidebar counts={applicationCounts} />
+            <div className="ml-auto">
+              <UserNav />
+            </div>
          </header>
          <main className="flex-1 p-4 sm:px-6 sm:py-0">
             {children}

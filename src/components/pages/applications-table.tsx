@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
-import { ArrowUpDown, CheckCircle, Download, MoreHorizontal, SlidersHorizontal, UserCircle } from 'lucide-react';
+import { ArrowUpDown, CheckCircle, Download, MoreHorizontal, SlidersHorizontal } from 'lucide-react';
 import { MoveStudentDialog } from '../modals/move-student-dialog';
 import { AdmissionsCard } from '../modals/admissions-card';
 import { useToast } from '@/hooks/use-toast';
@@ -104,9 +104,6 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
       <div className="space-y-4">
         <header className="flex justify-between items-center">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-          <div className="flex items-center gap-2">
-              <UserCircle className="h-8 w-8 text-muted-foreground" />
-          </div>
         </header>
 
         <Card>
