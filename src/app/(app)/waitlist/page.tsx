@@ -3,7 +3,6 @@
 import { ApplicationsTable } from '@/components/pages/applications-table';
 import { useAppSelector } from '@/lib/redux/hooks';
 import type { ApiApplication, ApplicationStatus, HydratedApplication } from '@/lib/definitions';
-import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
 
 const STATUS: ApplicationStatus = 'Waitlisted';
 const API_STATUS = 'review-eop';
@@ -23,8 +22,8 @@ const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): 
 };
 
 export default function WaitlistPage() {
-  const [searchStudentApplications, { isLoading }] = useSearchStudentApplicationsMutation();
   const applicationData = useAppSelector((state) => state.applications.data[STATUS]);
+  const isLoading = useAppSelector((state) => state.applications.loading[STATUS]) ?? !applicationData;
   const error = useAppSelector((state) => state.applications.error[STATUS]);
 
   if (error) {
@@ -36,7 +35,7 @@ export default function WaitlistPage() {
       title="Waitlisted Applications"
       applications={transformData(applicationData, STATUS)}
       status={STATUS}
-      isLoading={isLoading || !applicationData}
+      isLoading={isLoading}
       apiStatus={API_STATUS}
     />
   );
