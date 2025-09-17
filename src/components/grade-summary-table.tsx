@@ -6,7 +6,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Button } from './ui/button';
 import { Pencil } from 'lucide-react';
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group';
-import { EditCourseMarksDialog } from './edit-course-marks-dialog';
+import { EditCourseMarksDialog } from './modals/edit-course-marks-dialog';
 
 type SemesterGrade = { s1: string | null; s2: string | null; };
 type ViewMode = 'year' | 'semester';

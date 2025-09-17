@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TranscriptViewer } from '@/components/transcript-viewer';
 import { TranscriptUploader } from '@/components/transcript-uploader';
 import { GradeSummaryTable } from '@/components/grade-summary-table';
-import { ShareReportDialog } from '@/components/share-report-dialog';
+import { ShareReportDialog } from '@/components/modals/share-report-dialog';
 
 export default function MappedTranscriptPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {
   const params = use(paramsPromise);

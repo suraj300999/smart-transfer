@@ -9,9 +9,9 @@ import {
   DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Input } from './ui/input';
+import { Input } from '../ui/input';
 import { Share2, X } from 'lucide-react';
-import { Separator } from './ui/separator';
+import { Separator } from '../ui/separator';
 
 type ShareReportDialogProps = {
   isOpen: boolean;

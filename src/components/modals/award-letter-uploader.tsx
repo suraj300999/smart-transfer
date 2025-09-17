@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -8,7 +9,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { FileDropzone } from './file-dropzone';
+import { FileDropzone } from '../file-dropzone';
 
 export function AwardLetterUploader() {
   return (
