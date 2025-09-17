@@ -143,7 +143,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     }
   };
 
-  const hasApplications = applications.length > 0;
+  const hasApplications = applications && applications.length > 0;
 
   return (
     <>
