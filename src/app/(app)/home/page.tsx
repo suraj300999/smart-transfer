@@ -1,6 +1,9 @@
 
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 function StatCard({ value, label }: { value: string; label: string }) {
     return (
@@ -24,6 +27,15 @@ export default function HomePage() {
           <p className="text-base leading-relaxed">
             The manual evaluation of transcripts is a major hurdle in higher education admissions, costing staff hundreds of hours weekly. This laborious process slows down decision-making and diverts attention from meaningful student interactions. Recognizing that speed, accuracy, and an exceptional student experience are non-negotiable today, Virtue Analytics Smart Transcripts (VAST) employs AI to revolutionize transcript and credit evaluation. By automating this process, we reduce processing time by up to 70%, empowering your teams to focus on their core mission, effectively enrolling and supporting students.
           </p>
+          
+          <div className="pt-4">
+             <Button asChild size="lg">
+                <Link href="/applications">
+                    Start
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+            </Button>
+          </div>
 
           <div>
             <h2 className="text-2xl font-semibold tracking-tight">Stop wasting hours manually parsing transcripts</h2>
