@@ -18,12 +18,14 @@ import {
   ChevronDown,
   Menu,
   GraduationCap,
-  Network
+  Network,
+  MonitorDot,
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { useState } from 'react';
 import { Badge } from '../ui/badge';
+import { Separator } from '../ui/separator';
 
 type NavItem = {
   href: string;
@@ -35,7 +37,7 @@ const navItems: NavItem[] = [
   { href: '/home', label: 'Home', icon: Home },
   { href: '/applications', label: 'Incoming Applications', icon: Network },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
-  { href: '/registrar-review', label: 'Registrar Review', icon: Map },
+  { href: '/registrar-review', label: 'Registrar Review', icon: MonitorDot },
   { href: '/faculty-review', label: "Faculty's Review", icon: ClipboardList },
   { href: '/finalized-applications', label: 'Finalized Applications', icon: Users },
   { href: '/waitlist', label: 'Waitlist', icon: GraduationCap },
@@ -51,12 +53,13 @@ function SidebarContent({ counts }: SidebarContentProps) {
 
   return (
     <>
-      <div className="flex items-center gap-2 pb-4 mb-4 border-b">
+      <div className="flex items-center gap-2 pb-4">
         <BookOpen className="h-8 w-8 text-primary" />
         <h1 className="text-xl font-bold tracking-tight text-primary">LYON COLLEGE</h1>
       </div>
+      <Separator />
 
-      <Collapsible defaultOpen={true} className="mb-4">
+      <Collapsible defaultOpen={true} className="my-4">
         <CollapsibleTrigger asChild>
             <Button variant="ghost" className="w-full justify-between px-3 py-2 text-left text-lg font-bold bg-primary/10 text-primary hover:bg-primary/20">
                 VAST
@@ -106,7 +109,7 @@ type SidebarProps = {
 
 export function AppSidebar({ counts }: SidebarProps) {
   return (
-    <aside className="hidden w-64 flex-col border-r bg-card p-4 text-card-foreground md:flex">
+    <aside className="hidden w-72 flex-col border-r bg-card p-4 text-card-foreground md:flex">
       <SidebarContent counts={counts} />
     </aside>
   );
@@ -123,7 +126,7 @@ export function MobileSidebar({ counts }: SidebarProps) {
           <span className="sr-only">Toggle navigation menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-64 p-4 flex flex-col">
+      <SheetContent side="left" className="w-72 p-4 flex flex-col">
         <SidebarContent counts={counts} />
       </SheetContent>
     </Sheet>

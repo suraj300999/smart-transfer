@@ -251,5 +251,3 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
     </>
   );
 }
-
-    
