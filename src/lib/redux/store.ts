@@ -1,15 +1,21 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from './features/auth-slice'
+import applicationsReducer from './features/applications-slice'
 import { authApi } from '@/services/auth.api'
+import { applicationsApi } from '@/services/applications.api'
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       auth: authReducer,
+      applications: applicationsReducer,
       [authApi.reducerPath]: authApi.reducer,
+      [applicationsApi.reducerPath]: applicationsApi.reducer,
     },
     middleware: (getDefaultMiddleware) => 
-      getDefaultMiddleware().concat(authApi.middleware),
+      getDefaultMiddleware()
+        .concat(authApi.middleware)
+        .concat(applicationsApi.middleware),
   })
 }
 

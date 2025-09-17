@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { Student, StudentApplication, ApplicationStatus } from '@/lib/definitions';
+import type { HydratedApplication, ApplicationStatus } from '@/lib/definitions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -18,21 +18,15 @@ import { MoveStudentDialog } from '../modals/move-student-dialog';
 import { AdmissionsCard } from '../modals/admissions-card';
 import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
-
-
-type ApplicationData = StudentApplication & {
-  studentName: string;
-  firstName: string;
-  lastName: string;
-  gpa: number | null;
-  act: number | null;
-  counselor: string;
-  studentData?: Student;
-};
+import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
+import { useAppSelector } from '@/lib/redux/hooks';
 
 type ApplicationsTableProps = {
   title: string;
-  applications: ApplicationData[];
+  applications: HydratedApplication[];
+  status: ApplicationStatus;
+  isLoading: boolean;
+  onFilterChange: (filters: { collegeStream?: string }) => void;
 };
 
 type DialogState = {
@@ -52,6 +46,12 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
     "Denied": "Rejected"
 };
 
+const collegeStreamMapping: { [key: string]: string } = {
+    "arts-sciences": "Liberal Arts and Business",
+    "education-social-work": "Communication",
+    "health-sciences": "Nursing",
+};
+
 function SortableHeader({ label }: { label: string }) {
     return (
         <div className="flex items-center gap-2 cursor-pointer">
@@ -61,9 +61,9 @@ function SortableHeader({ label }: { label: string }) {
     )
 }
 
-export function ApplicationsTable({ title, applications }: ApplicationsTableProps) {
+export function ApplicationsTable({ title, applications, status, isLoading, onFilterChange }: ApplicationsTableProps) {
   const [dialogState, setDialogState] = useState<DialogState | null>(null);
-  const [selectedApplication, setSelectedApplication] = useState<ApplicationData | null>(null);
+  const [selectedApplication, setSelectedApplication] = useState<HydratedApplication | null>(null);
   const { toast } = useToast();
   const pathname = usePathname();
   const [isTestOptional, setIsTestOptional] = useState(true);
@@ -78,6 +78,8 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
   const handleConfirmMove = async () => {
     if (!dialogState) return;
 
+    // This part still uses the mock data update.
+    // In a real scenario, this would be an API call.
     const result = await updateApplicationStatus(dialogState.studentId, dialogState.destination, pathname);
 
     if (result.success) {
@@ -106,6 +108,10 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
     "Denied"
   ];
 
+  const handleDepartmentChange = (value: string) => {
+    onFilterChange({ collegeStream: collegeStreamMapping[value] });
+  };
+
   const hasApplications = applications.length > 0;
 
   return (
@@ -114,14 +120,14 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
         <header className="flex justify-between items-center border-b pb-4">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
            <div className="flex items-center gap-4">
-              <Select defaultValue="social-work">
+              <Select onValueChange={handleDepartmentChange}>
                   <SelectTrigger className="w-auto min-w-[200px] border-0 border-b-2 rounded-none focus:ring-0 focus:ring-offset-0 bg-transparent">
                       <SelectValue placeholder="Select Department" />
                   </SelectTrigger>
                   <SelectContent>
-                      <SelectItem value="social-work">Education and Social Work</SelectItem>
-                      <SelectItem value="engineering">Engineering</SelectItem>
-                      <SelectItem value="arts-sciences">Arts & Sciences</SelectItem>
+                      <SelectItem value="arts-sciences">Liberal Arts and Business</SelectItem>
+                      <SelectItem value="education-social-work">Education and Social Work</SelectItem>
+                      <SelectItem value="health-sciences">Health and Sciences</SelectItem>
                   </SelectContent>
               </Select>
               <div className="flex items-center space-x-2">
@@ -152,12 +158,18 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {hasApplications ? (
+                  {isLoading ? (
+                    <TableRow>
+                      <TableCell colSpan={8} className="h-24 text-center">
+                        Loading applications...
+                      </TableCell>
+                    </TableRow>
+                  ) : hasApplications ? (
                     applications.map((app) => (
                       <TableRow key={app.id}>
-                        <TableCell className="font-medium">
+                        <TableCell className="font-medium text-primary">
                           <Button variant="link" className="p-0 h-auto" onClick={() => setSelectedApplication(app)}>
-                              {app.id.replace('app_', '')}
+                              {app.studentId}
                           </Button>
                         </TableCell>
                         <TableCell>

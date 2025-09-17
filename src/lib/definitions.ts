@@ -43,12 +43,33 @@ export type Transcript = {
     semesters: TranscriptSemester[];
 };
 
-export type HydratedApplication = StudentApplication & {
+export type HydratedApplication = {
+  id: string; // application id
+  studentId: string;
+  status: ApplicationStatus;
   studentName: string;
   firstName: string;
   lastName: string;
   gpa: number | null;
   act: number | null;
   counselor: string;
-  studentData?: Student;
+  studentData?: Student; // This can be deprecated if not used
 };
+
+// Represents the application data structure from the API
+export interface ApiApplication {
+  id: string;
+  organisation: {
+    organisationId: string;
+    name: string;
+  };
+  applicationId: string;
+  firstName: string;
+  lastName: string;
+  act: number;
+  sat: number;
+  gpa: number;
+  counselorName: string;
+  admissionStatus: string;
+  collegeStream: string;
+}
