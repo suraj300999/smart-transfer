@@ -46,6 +46,8 @@ type SidebarContentProps = {
 
 function SidebarContent({ counts }: SidebarContentProps) {
   const pathname = usePathname();
+  const isRoot = pathname === '/';
+
   return (
     <>
       <div className="flex items-center gap-2 pb-4 mb-4 border-b">
@@ -68,7 +70,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                     href={item.href}
                     className={cn(
                     'flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-muted',
-                     (pathname === item.href || (item.href === "/" && pathname === "/")) && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
+                     (pathname === item.href || (isRoot && item.href === '/')) && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
                     )}
                 >
                     <div className="flex items-center gap-3">
