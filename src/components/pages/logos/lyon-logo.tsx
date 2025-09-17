@@ -5,8 +5,8 @@ export function LyonLogo(props: SVGProps<SVGSVGElement>) {
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 200 50"
-      width="200"
-      height="50"
+      width="140"
+      height="35"
       {...props}
     >
       <style>

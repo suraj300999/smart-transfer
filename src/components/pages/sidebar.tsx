@@ -7,12 +7,9 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
   Home,
-  FileText,
   Map,
   ClipboardList,
   Users,
-  CheckSquare,
-  Clock,
   Ban,
   BookOpen,
   ChevronDown,
@@ -26,6 +23,7 @@ import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { useState } from 'react';
 import { Badge } from '../ui/badge';
 import { Separator } from '../ui/separator';
+import { LyonLogo } from './logos/lyon-logo';
 
 type NavItem = {
   href: string;
@@ -53,17 +51,16 @@ function SidebarContent({ counts }: SidebarContentProps) {
 
   return (
     <>
-      <div className="flex items-center gap-2 pb-4">
-        <BookOpen className="h-8 w-8 text-primary" />
-        <h1 className="text-xl font-bold tracking-tight text-primary">LYON COLLEGE</h1>
+      <div className="flex h-14 items-center md:hidden">
+        <LyonLogo className="h-10 w-auto" />
       </div>
-      <Separator />
 
       <Collapsible defaultOpen={true} className="my-4">
+        <Separator className="mb-4" />
         <CollapsibleTrigger asChild>
-            <Button variant="ghost" className="w-full justify-between px-3 py-2 text-left text-lg font-bold bg-primary/10 text-primary hover:bg-primary/20">
+            <Button variant="ghost" className="w-full justify-between px-3 py-2 text-left text-lg font-bold bg-primary text-accent hover:bg-primary/90">
                 VAST
-                <ChevronDown className="h-5 w-5" />
+                <ChevronDown className="h-5 w-5 text-accent" />
             </Button>
         </CollapsibleTrigger>
         <CollapsibleContent>

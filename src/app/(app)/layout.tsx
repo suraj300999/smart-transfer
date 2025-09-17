@@ -4,6 +4,7 @@ import { cookies } from 'next/headers';
 import { getApplicationCounts } from '@/lib/data';
 import { AppSidebar, MobileSidebar } from '@/components/pages/sidebar';
 import { UserNav } from '@/components/pages/user-nav';
+import { LyonLogo } from '@/components/pages/logos/lyon-logo';
 
 
 export default function AppLayout({
@@ -28,6 +29,9 @@ export default function AppLayout({
       <div className="flex flex-col flex-1">
          <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
             <MobileSidebar counts={applicationCounts} />
+            <div className="hidden md:block">
+                <LyonLogo className="h-10 w-auto" />
+            </div>
             <div className="ml-auto">
               <UserNav />
             </div>
