@@ -41,10 +41,15 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
   const dispatch = useAppDispatch();
   const router = useRouter();
 
-  const [loginUser, { isLoading, isSuccess, data: token, error: loginError }] = useLoginUserMutation();
+  const [loginUser, { isLoading, isSuccess, data: loginData, error: loginError }] = useLoginUserMutation();
 
-  const handleFullLoginFlow = async (token: string) => {
+  const handleFullLoginFlow = async (data: any) => {
     try {
+        const token = data.accessToken;
+        if (!token) {
+            throw new Error('Login failed: No access token received.');
+        }
+
         const tokenStatus = await getTokenStatus(token);
         if (!tokenStatus || !tokenStatus.orgRef?.id || !tokenStatus.userRef?.id) {
             throw new Error('Failed to verify token status.');
@@ -88,19 +93,20 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
 
 
   useEffect(() => {
-    if (isSuccess && token) {
-      handleFullLoginFlow(token);
+    if (isSuccess && loginData) {
+      handleFullLoginFlow(loginData);
     }
     if (loginError) {
       if ('data' in loginError) {
-        setError(loginError.data as string);
+        const errorData = loginError.data as { message?: string };
+        setError(errorData.message || 'Login failed.');
       } else if ('error' in loginError) {
         setError(loginError.error);
       } else {
         setError('An unknown error occurred.');
       }
     }
-  }, [isSuccess, token, loginError]);
+  }, [isSuccess, loginData, loginError]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();

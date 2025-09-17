@@ -17,7 +17,6 @@ export const authApi = createApi({
             "Content-Type": "application/json",
           },
           body,
-          responseHandler: (response) => response.text(), // Handle plain text token
         };
       },
     }),
