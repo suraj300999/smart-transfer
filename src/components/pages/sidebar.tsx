@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
-  Home,
   FileText,
   Map,
   ClipboardList,
@@ -30,7 +29,6 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: '/', label: 'Home', icon: Home },
   { href: '/applications', label: 'Incoming Applications', icon: FileText },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
   { href: '/registrar-review', label: 'Registrar Review', icon: ClipboardList },
@@ -75,7 +73,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                         <item.icon className="h-5 w-5" />
                         {item.label}
                     </div>
-                    {item.label !== 'Home' && counts[item.label] > 0 && (
+                    {counts[item.label] > 0 && (
                         <Badge variant="secondary" className="px-2 py-0.5 text-xs font-semibold">
                             {counts[item.label]}
                         </Badge>

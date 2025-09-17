@@ -8,7 +8,7 @@ export default function RootPage() {
 
   if (authToken) {
     // If the user is authenticated, go to the main applications dashboard.
-    redirect('/');
+    redirect('/applications');
   } else {
     // If the user is not authenticated, go to the login page.
     redirect('/lyon/login');
