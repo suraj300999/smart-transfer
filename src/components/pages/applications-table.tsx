@@ -176,38 +176,41 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
 
   const renderPageNumbers = () => {
     const pageNumbers = [];
-    // Always show first page
-    pageNumbers.push(0);
+    const maxPagesToShow = 5;
+    const halfPagesToShow = Math.floor(maxPagesToShow / 2);
 
-    // Show pages around current page
-    let startPage = Math.max(1, currentPage - 1);
-    let endPage = Math.min(totalPages - 2, currentPage + 1);
+    if (totalPages <= maxPagesToShow) {
+      for (let i = 0; i < totalPages; i++) {
+        pageNumbers.push(i);
+      }
+    } else {
+      pageNumbers.push(0);
+      if (currentPage > halfPagesToShow + 1) {
+        pageNumbers.push(-1); // Ellipsis
+      }
 
-    if (currentPage < 3) {
-      endPage = Math.min(totalPages - 2, 3);
-    }
-    if (currentPage > totalPages - 4) {
-      startPage = Math.max(1, totalPages - 4);
-    }
+      let start = Math.max(1, currentPage - halfPagesToShow);
+      let end = Math.min(totalPages - 2, currentPage + halfPagesToShow);
 
-    if (startPage > 1) {
-      pageNumbers.push(-1); // Ellipsis
-    }
+      if (currentPage < halfPagesToShow + 1) {
+        end = maxPagesToShow - 2;
+      }
 
-    for (let i = startPage; i <= endPage; i++) {
-      pageNumbers.push(i);
-    }
+      if (currentPage > totalPages - halfPagesToShow - 2) {
+        start = totalPages - maxPagesToShow + 1;
+      }
+      
+      for (let i = start; i <= end; i++) {
+        pageNumbers.push(i);
+      }
 
-    if (endPage < totalPages - 2) {
-      pageNumbers.push(-1); // Ellipsis
-    }
-
-    // Always show last page
-    if (totalPages > 1) {
+      if (currentPage < totalPages - halfPagesToShow - 2) {
+        pageNumbers.push(-1); // Ellipsis
+      }
       pageNumbers.push(totalPages - 1);
     }
     
-    return pageNumbers.filter((n, i) => pageNumbers.indexOf(n) === i); // remove duplicates
+    return pageNumbers;
   };
 
 
