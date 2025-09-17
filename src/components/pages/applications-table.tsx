@@ -18,8 +18,6 @@ import { MoveStudentDialog } from '../modals/move-student-dialog';
 import { AdmissionsCard } from '../modals/admissions-card';
 import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
-import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
-import { useAppSelector } from '@/lib/redux/hooks';
 
 type ApplicationsTableProps = {
   title: string;
