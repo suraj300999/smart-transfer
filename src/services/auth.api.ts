@@ -1,24 +1,55 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import Cookies from "js-cookie";
 import { getCurrentUrl } from '@/lib/config';
-import { fetchWithAuth } from './misc.api';
 
-export async function login(username: string, password: string): Promise<{ token: string }> {
-    const response = await fetch(`${getCurrentUrl()}/virtueAuth/login`, {
-        method: 'POST',
+export const authApi = createApi({
+  reducerPath: "authApi",
+  baseQuery: fetchBaseQuery({
+    baseUrl: `${getCurrentUrl()}/virtueAuth`,
+  }),
+  endpoints: (builder) => ({
+    loginUser: builder.mutation({
+      query: (body: { username: string; password: string }) => {
+        return {
+          url: "/login",
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body,
+          responseHandler: (response) => response.text(), // Handle plain text token
+        };
+      },
+    }),
+    getLoggedUser: builder.query({
+      query: (token: string) => {
+        return {
+          url: "tokenStatus",
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        };
+      },
+    }),
+  }),
+});
+
+export const { useLoginUserMutation, useGetLoggedUserQuery } = authApi;
+
+export async function getTokenStatus(token: string) {
+    const response = await fetch(`${getCurrentUrl()}/virtueAuth/tokenStatus`, {
+        method: 'GET',
         headers: {
             'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
         },
-        body: JSON.stringify({ username, password }),
     });
 
     if (!response.ok) {
-        const errorData = await response.json().catch(() => ({ message: 'Invalid credentials' }));
-        throw new Error(errorData.message || 'Failed to login');
+        const errorData = await response.json().catch(() => ({ message: 'Failed to get token status' }));
+        throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
     }
-    
-    const token = await response.text();
-    return { token };
-}
-
-export async function getTokenStatus(token: string) {
-    return fetchWithAuth(`${getCurrentUrl()}/virtueAuth/tokenStatus`, token);
+    return response.json();
 }
