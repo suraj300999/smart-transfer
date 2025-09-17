@@ -1,6 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from './features/auth-slice'
 import applicationsReducer from './features/applications-slice'
+import filterReducer from './features/filter-slice'
 import { authApi } from '@/services/auth.api'
 import { applicationsApi } from '@/services/applications.api'
 
@@ -9,6 +10,7 @@ export const makeStore = () => {
     reducer: {
       auth: authReducer,
       applications: applicationsReducer,
+      filter: filterReducer,
       [authApi.reducerPath]: authApi.reducer,
       [applicationsApi.reducerPath]: applicationsApi.reducer,
     },

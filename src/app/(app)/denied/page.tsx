@@ -1,5 +1,6 @@
 
 'use client';
+import { useEffect } from 'react';
 import { ApplicationsTable } from '@/components/pages/applications-table';
 import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
 import { useAppSelector } from '@/lib/redux/hooks';
@@ -26,15 +27,18 @@ export default function DeniedPage() {
   const [searchStudentApplications, { isLoading }] = useSearchStudentApplicationsMutation();
   const applicationData = useAppSelector((state) => state.applications.data[STATUS]);
   const error = useAppSelector((state) => state.applications.error[STATUS]);
+  const collegeStream = useAppSelector((state) => state.filter.collegeStream);
 
-  const handleFilterChange = (filters: { collegeStream?: string } = {}) => {
-    searchStudentApplications({
-      organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
-      admissionStatus: API_STATUS,
-      collegeStream: filters.collegeStream,
-      pagination: { pageNo: 0, totalSize: 0 },
-    });
-  };
+  useEffect(() => {
+    if (collegeStream) {
+      searchStudentApplications({
+        organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
+        admissionStatus: API_STATUS,
+        collegeStream: collegeStream,
+        pagination: { pageNo: 0, totalSize: 0 },
+      });
+    }
+  }, [collegeStream, searchStudentApplications]);
 
   if (error) {
     return <div>Error loading applications: {error}</div>;
@@ -46,7 +50,7 @@ export default function DeniedPage() {
       applications={transformData(applicationData, STATUS)}
       status={STATUS}
       isLoading={isLoading || !applicationData}
-      onFilterChange={handleFilterChange}
+      apiStatus={API_STATUS}
     />
   );
 }

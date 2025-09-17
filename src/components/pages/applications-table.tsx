@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { HydratedApplication, ApplicationStatus } from '@/lib/definitions';
@@ -18,13 +18,16 @@ import { MoveStudentDialog } from '../modals/move-student-dialog';
 import { AdmissionsCard } from '../modals/admissions-card';
 import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
+import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
+import { setCollegeStream } from '@/lib/redux/features/filter-slice';
+import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
 
 type ApplicationsTableProps = {
   title: string;
   applications: HydratedApplication[];
   status: ApplicationStatus;
   isLoading: boolean;
-  onFilterChange: (filters: { collegeStream?: string }) => void;
+  apiStatus: string;
 };
 
 type DialogState = {
@@ -50,6 +53,12 @@ const collegeStreamMapping: { [key: string]: string } = {
     "health-sciences": "Nursing",
 };
 
+const reverseCollegeStreamMapping: { [key: string]: string } = {
+    "Business Administration": "arts-sciences",
+    "Communication": "education-social-work",
+    "Nursing": "health-sciences",
+}
+
 function SortableHeader({ label }: { label: string }) {
     return (
         <div className="flex items-center gap-2 cursor-pointer">
@@ -59,12 +68,28 @@ function SortableHeader({ label }: { label: string }) {
     )
 }
 
-export function ApplicationsTable({ title, applications, status, isLoading, onFilterChange }: ApplicationsTableProps) {
+export function ApplicationsTable({ title, applications, status, isLoading, apiStatus }: ApplicationsTableProps) {
   const [dialogState, setDialogState] = useState<DialogState | null>(null);
   const [selectedApplication, setSelectedApplication] = useState<HydratedApplication | null>(null);
   const { toast } = useToast();
   const pathname = usePathname();
   const [isTestOptional, setIsTestOptional] = useState(true);
+  
+  const dispatch = useAppDispatch();
+  const collegeStream = useAppSelector((state) => state.filter.collegeStream);
+  const [searchStudentApplications] = useSearchStudentApplicationsMutation();
+
+  useEffect(() => {
+    if (collegeStream) {
+      searchStudentApplications({
+        organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
+        admissionStatus: apiStatus,
+        collegeStream: collegeStream,
+        pagination: { pageNo: 0, totalSize: 0 },
+      });
+    }
+  }, [collegeStream, apiStatus, searchStudentApplications]);
+
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
     const destinationStatus = statusMapping[destination];
@@ -76,8 +101,6 @@ export function ApplicationsTable({ title, applications, status, isLoading, onFi
   const handleConfirmMove = async () => {
     if (!dialogState) return;
 
-    // This part still uses the mock data update.
-    // In a real scenario, this would be an API call.
     const result = await updateApplicationStatus(dialogState.studentId, dialogState.destination, pathname);
 
     if (result.success) {
@@ -107,7 +130,10 @@ export function ApplicationsTable({ title, applications, status, isLoading, onFi
   ];
 
   const handleDepartmentChange = (value: string) => {
-    onFilterChange({ collegeStream: collegeStreamMapping[value] });
+    const stream = collegeStreamMapping[value];
+    if (stream) {
+        dispatch(setCollegeStream(stream));
+    }
   };
 
   const hasApplications = applications.length > 0;
@@ -118,7 +144,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, onFi
         <header className="flex justify-between items-center border-b pb-4">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
            <div className="flex items-center gap-4">
-              <Select onValueChange={handleDepartmentChange}>
+              <Select value={reverseCollegeStreamMapping[collegeStream] || ''} onValueChange={handleDepartmentChange}>
                   <SelectTrigger className="w-auto min-w-[200px] border-0 border-b-2 rounded-none focus:ring-0 focus:ring-offset-0 bg-transparent">
                       <SelectValue placeholder="Select Department" />
                   </SelectTrigger>
