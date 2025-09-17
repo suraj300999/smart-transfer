@@ -13,7 +13,7 @@ import { LyonLogo } from './logos/lyon-logo';
 import { VirtueLogo } from './logos/virtue-logo';
 import { Separator } from '@/components/ui/separator';
 import { useAppDispatch } from '@/lib/redux/hooks';
-import { loginSuccess } from '@/lib/redux/features/auth/auth-slice';
+import { loginSuccess } from '@/lib/redux/features/auth-slice';
 import { useLoginUserMutation } from '@/services/auth.api';
 import { getTokenStatus } from '@/services/auth.api';
 import { getOrganisationDetails, getUserProfile } from '@/services/misc.api';

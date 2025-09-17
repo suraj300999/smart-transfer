@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
-import { loginSuccess } from '@/lib/redux/features/auth/auth-slice';
+import { loginSuccess } from '@/lib/redux/features/auth-slice';
 import { revalidateSession } from '@/lib/actions';
 import { usePathname, useRouter } from 'next/navigation';
 
