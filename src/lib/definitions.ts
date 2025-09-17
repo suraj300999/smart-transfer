@@ -1,44 +1,21 @@
-export type Student = {
+
+export type Drill = {
   id: string;
   name: string;
-  email: string;
-  gpa: number | null;
-  act: number | null;
-  sat: number | null;
-  counselor: string;
-  courseApplied: string;
-  isFirstGeneration: boolean;
-  faculty: string;
-  isAthlete: boolean;
-  isTwin: boolean;
-  isLegacy: boolean;
+  description: string;
+  duration: number; // in minutes
+  category: 'Warm-up' | 'Dribbling' | 'Shooting' | 'Defense' | 'Playmaking' | 'Game Situation' | 'Cool-down';
 };
 
-export type ApplicationStatus = 'Pending' | 'Reviewed' | 'Approved' | 'Rejected' | 'Waitlisted' | 'Registrar Review' | 'Faculty Review';
-
-export type StudentApplication = {
+export type Session = {
   id: string;
-  studentId: string;
-  date: string;
-  status: ApplicationStatus;
+  title: string;
+  date: string; // ISO 8601 format
+  objective: string;
+  drills: string[]; // Array of drill IDs
 };
 
-export type Course = {
-    name: string;
-    grade: string;
-    isAp?: boolean;
-};
-
-export type Semester = {
-    id: string;
-    name: string;
-    year: string;
-    courses: Course[];
-};
-
-export type Transcript = {
-    studentId: string;
-    gpa: number;
-    classRank: string;
-    semesters: Semester[];
+export type HydratedSession = Omit<Session, 'drills'> & {
+  drills: Drill[];
+  totalDuration: number;
 };

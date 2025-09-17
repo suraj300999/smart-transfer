@@ -1,166 +1,98 @@
-import type { Student, StudentApplication, ApplicationStatus, Transcript } from './definitions';
+import type { Drill, Session, HydratedSession } from './definitions';
 
 // In-memory store to simulate a database.
-let students: Student[] = [
-  { id: 'stu_001', name: 'Darren Annor', email: 'darren.a@university.edu', gpa: 3.83, act: null, sat: 1400, counselor: 'Mia Gray', courseApplied: 'Computer Science', isFirstGeneration: true, faculty: 'Engineering', isAthlete: false, isTwin: false, isLegacy: false },
-  { id: 'stu_002', name: 'Alex Medeiros', email: 'alex.m@university.edu', gpa: 3.58, act: 28, sat: 1320, counselor: 'Daniel Hughes', courseApplied: 'Business Administration', isFirstGeneration: false, faculty: 'Business', isAthlete: true, isTwin: false, isLegacy: true },
-  { id: 'stu_003', name: 'Misha Liberman', email: 'misha.l@university.edu', gpa: 3.85, act: 32, sat: null, counselor: 'Isabella Ward', courseApplied: 'Social Work', isFirstGeneration: false, faculty: 'Social Work', isAthlete: false, isTwin: true, isLegacy: false },
-  { id: 'stu_004', name: 'Jackie Reardon', email: 'jackie.r@university.edu', gpa: null, act: null, sat: 1500, counselor: 'Emma Cooper', courseApplied: 'Fine Arts', isFirstGeneration: true, faculty: 'Arts & Sciences', isAthlete: false, isTwin: false, isLegacy: false },
-  { id: 'stu_005', name: 'Aidan Rogalski', email: 'aidan.r@university.edu', gpa: 3.59, act: 29, sat: 1350, counselor: 'Abigail Fisher', courseApplied: 'Mechanical Engineering', isFirstGeneration: false, faculty: 'Engineering', isAthlete: true, isTwin: false, isLegacy: false },
-  { id: 'stu_006', name: 'Jimmy Redfern', email: 'jimmy.r@university.edu', gpa: 3.9, act: 34, sat: 1550, counselor: 'Alice Bennett', courseApplied: 'Economics', isFirstGeneration: false, faculty: 'Arts & Sciences', isAthlete: false, isTwin: false, isLegacy: true },
-  { id: 'stu_007', name: 'Emma Alvarez Diaz', email: 'emma.a@university.edu', gpa: 3.96, act: 35, sat: 1580, counselor: 'Abigail Fisher', courseApplied: 'Biology', isFirstGeneration: true, faculty: 'Arts & Sciences', isAthlete: true, isTwin: false, isLegacy: false },
-  { id: 'stu_008', name: 'Max Olson', email: 'max.o@university.edu', gpa: 3.44, act: 27, sat: 1280, counselor: 'Joseph Simmons', courseApplied: 'History', isFirstGeneration: false, faculty: 'Arts & Sciences', isAthlete: false, isTwin: false, isLegacy: false },
+let drills: Drill[] = [
+  { id: 'drill_001', name: 'Full-Court Layups', description: 'Players form two lines at one baseline and practice layups on the opposite basket.', duration: 10, category: 'Warm-up' },
+  { id: 'drill_002', name: 'Two-Ball Dribbling', description: 'Players dribble two basketballs simultaneously, focusing on control and coordination.', duration: 15, category: 'Dribbling' },
+  { id: 'drill_003', name: 'Star Shooting', description: 'Players shoot from 5 spots around the perimeter, moving in a star pattern.', duration: 20, category: 'Shooting' },
+  { id: 'drill_004', name: 'Defensive Slides', description: 'Players practice defensive slides along the baseline and free-throw line.', duration: 10, category: 'Defense' },
+  { id: 'drill_005', name: '3-on-2 Fast Break', description: 'Offense tries to score in a fast break situation against two defenders.', duration: 20, category: 'Game Situation' },
+  { id: 'drill_006', name: 'Free Throw Ladder', description: 'Players shoot free throws. Make one, take a step back. Miss one, take a step forward.', duration: 10, category: 'Shooting' },
+  { id: 'drill_007', name: 'Pick and Roll Basics', description: 'Practice the fundamentals of setting a screen and rolling to the basket.', duration: 15, category: 'Playmaking' },
+  { id: 'drill_008', name: 'Static Stretching', description: 'Hold various stretches for 30 seconds each to improve flexibility and aid recovery.', duration: 5, category: 'Cool-down' },
 ];
 
-let applications: StudentApplication[] = [
-  { id: 'app_006269153', studentId: 'stu_001', date: '2023-10-01', status: 'Pending' },
-  { id: 'app_006267731', studentId: 'stu_002', date: '2023-10-02', status: 'Reviewed' },
-  { id: 'app_006271950', studentId: 'stu_003', date: '2023-10-02', status: 'Pending' },
-  { id: 'app_006263863', studentId: 'stu_004', date: '2023-10-03', status: 'Pending' },
-  { id: 'app_006270799', studentId: 'stu_005', date: '2023-10-04', status: 'Waitlisted' },
-  { id: 'app_006260625', studentId: 'stu_006', date: '2023-10-05', status: 'Faculty Review' },
-  { id: 'app_006257379', studentId: 'stu_007', date: '2023-10-05', status: 'Approved' },
-  { id: 'app_006260858', studentId: 'stu_008', date: '2023-10-05', status: 'Rejected' },
+let sessions: Session[] = [
+  {
+    id: 'ses_001',
+    title: 'U14s Tuesday Practice',
+    date: '2024-10-08T18:00:00.000Z',
+    objective: 'Focus on dribbling under pressure and finishing at the rim.',
+    drills: ['drill_001', 'drill_002', 'drill_005'],
+  },
+  {
+    id: 'ses_002',
+    title: 'Varsity Shooting Clinic',
+    date: '2024-10-10T19:30:00.000Z',
+    objective: 'Improve shooting accuracy from mid-range and the three-point line.',
+    drills: ['drill_003', 'drill_006'],
+  },
+  {
+    id: 'ses_003',
+    title: 'Pre-Game Warmup',
+    date: '2024-10-12T17:00:00.000Z',
+    objective: 'Get players physically and mentally ready for the game.',
+    drills: ['drill_001', 'drill_004'],
+  },
 ];
 
-let transcripts: Transcript[] = [
-    {
-        studentId: 'stu_001',
-        gpa: 3.87,
-        classRank: '14 / 137',
-        semesters: [
-            {
-                id: 'sem_s2_12_2425',
-                name: 'S2 - 12',
-                year: '2024-25',
-                courses: [
-                    { name: 'College Success', grade: 'A' },
-                    { name: 'AP Biology', grade: 'B', isAp: true },
-                    { name: 'Band IV', grade: 'A' },
-                    { name: 'Anatomy/Physiology', grade: 'A' },
-                    { name: 'Honors Pre Calculus', grade: 'B' },
-                    { name: 'AP English Literature', grade: 'B', isAp: true },
-                ]
-            },
-            {
-                id: 'sem_s1_12_2425',
-                name: 'S1 - 12',
-                year: '2024-25',
-                courses: [
-                    { name: 'College Success', grade: 'A' },
-                    { name: 'AP Biology', grade: 'B', isAp: true },
-                    { name: 'Band IV', grade: 'A' },
-                    { name: 'Anatomy/Physiology', grade: 'A' },
-                    { name: 'Honors Pre Calculus', grade: 'B' },
-                    { name: 'AP English Literature', grade: 'A', isAp: true },
-                ]
-            },
-            {
-                id: 'sem_s2_11_2324',
-                name: 'S2 - 11',
-                year: '2023-24',
-                courses: [
-                    { name: 'Chemistry', grade: 'A' },
-                    { name: 'Band III', grade: 'A' },
-                    { name: 'Survey of Business', grade: 'A' },
-                    { name: 'AP English Language', grade: 'A', isAp: true },
-                    { name: 'Spanish II', grade: 'A' },
-                    { name: 'Algebra II (honors)', grade: 'A' },
-                    { name: 'AP US Government', grade: 'A', isAp: true },
-                ]
-            },
-             {
-                id: 'sem_s1_11_2324',
-                name: 'S1 - 11',
-                year: '2023-24',
-                courses: [
-                    { name: 'Chemistry', grade: 'B' },
-                    { name: 'Band III', grade: 'A' },
-                    { name: 'Survey of Business', grade: 'A' },
-                    { name: 'AP English Language', grade: 'B', isAp: true },
-                    { name: 'Spanish II', grade: 'A' },
-                    { name: 'Algebra II (honors)', grade: 'B' },
-                    { name: 'AP US Government', grade: 'A', isAp: true },
-                ]
-            },
-             {
-                id: 'sem_s2_10_2223',
-                name: 'S2 - 10',
-                year: '2022-23',
-                courses: [
-                    { name: 'World History', grade: 'A' },
-                    { name: 'Geometry', grade: 'A' },
-                    { name: 'English 10', grade: 'B' },
-                    { name: 'Biology', grade: 'A' },
-                ]
-            },
-            {
-                id: 'sem_s1_10_2223',
-                name: 'S1 - 10',
-                year: '2022-23',
-                courses: [
-                    { name: 'World History', grade: 'A' },
-                    { name: 'Geometry', grade: 'B' },
-                    { name: 'English 10', grade: 'A' },
-                    { name: 'Biology', grade: 'A' },
-                ]
-            }
-        ]
-    }
-]
+// --- API Functions ---
 
-// Functions to interact with the in-memory store.
-export function getStudents() {
-  return students;
+// DRILLS
+export function getAllDrills(): Drill[] {
+  return drills;
 }
 
-export function getApplications() {
-  return applications;
+export function getDrillById(id: string): Drill | undefined {
+  return drills.find(d => d.id === id);
 }
 
-export function getStudentById(id: string) {
-    return students.find(s => s.id === id);
+// SESSIONS
+export function getAllSessions(): HydratedSession[] {
+  return sessions.map(hydrateSession).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-export function getApplicationByStudentId(studentId: string) {
-    return applications.find(a => a.studentId === studentId);
+export function getSessionById(id: string): HydratedSession | undefined {
+  const session = sessions.find(s => s.id === id);
+  return session ? hydrateSession(session) : undefined;
 }
 
-export function getTranscriptByStudentId(studentId: string): Transcript | undefined {
-    // For now, return the first transcript for any student for demo purposes
-    return transcripts[0];
+export function createSession(data: Omit<Session, 'id'>): HydratedSession {
+  const newSession: Session = {
+    id: `ses_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
+    ...data,
+  };
+  sessions.push(newSession);
+  return hydrateSession(newSession);
 }
 
-export function updateApplicationStatus(studentId: string, newStatus: ApplicationStatus) {
-  const applicationIndex = applications.findIndex(app => app.studentId === studentId);
-  if (applicationIndex !== -1) {
-    applications[applicationIndex].status = newStatus;
-    return true;
+export function updateSession(id: string, data: Partial<Omit<Session, 'id'>>): HydratedSession | undefined {
+  const sessionIndex = sessions.findIndex(s => s.id === id);
+  if (sessionIndex === -1) {
+    return undefined;
   }
-  return false;
+  sessions[sessionIndex] = { ...sessions[sessionIndex], ...data };
+  return hydrateSession(sessions[sessionIndex]);
 }
 
-export function getApplicationsByStatus(status: ApplicationStatus) {
-    return applications.filter(app => app.status === status);
+export function deleteSession(id: string): boolean {
+  const initialLength = sessions.length;
+  sessions = sessions.filter(s => s.id !== id);
+  return sessions.length < initialLength;
 }
 
-// A helper function to combine student and application data
-export function getHydratedApplications(status?: ApplicationStatus) {
-    const apps = status ? getApplicationsByStatus(status) : getApplications();
-    const allStudents = getStudents();
 
-    return apps.map(app => {
-        const student = allStudents.find(s => s.id === app.studentId);
-        return {
-            ...app,
-            studentName: student?.name || 'Unknown',
-            firstName: student?.name.split(' ')[0] || '',
-            lastName: student?.name.split(' ')[1] || '',
-            gpa: student?.gpa,
-            act: student?.act,
-            sat: student?.sat,
-            counselor: student?.counselor,
-            studentData: student,
-        };
-    });
+// --- Helper Functions ---
+function hydrateSession(session: Session): HydratedSession {
+  const sessionDrills = session.drills
+    .map(drillId => getDrillById(drillId))
+    .filter((d): d is Drill => d !== undefined);
+  
+  const totalDuration = sessionDrills.reduce((total, drill) => total + drill.duration, 0);
+
+  return {
+    ...session,
+    drills: sessionDrills,
+    totalDuration,
+  };
 }
