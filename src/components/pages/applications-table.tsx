@@ -72,6 +72,20 @@ const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): 
     gpa: app.gpa,
     act: app.act,
     counselor: app.counselorName,
+    studentData: {
+        id: app.applicationId,
+        name: `${app.firstName} ${app.lastName}`,
+        email: '', // Not available in API response
+        gpa: app.gpa,
+        act: app.act,
+        sat: app.sat,
+        courseApplied: app.collegeStream,
+        faculty: '', // Not available
+        isLegacy: app.additionalFlags?.isLegacy || false,
+        isAthlete: app.additionalFlags?.isAthlete || false,
+        isFirstGeneration: app.additionalFlags?.isFirstGeneration || false,
+        isTwin: app.additionalFlags?.isTwin || false,
+    }
   }));
 };
 
@@ -118,7 +132,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
       });
       triggerCount(payload);
     }
-  }, [collegeStream, currentPage, apiStatus, triggerSearch, triggerCount, user]);
+  }, [collegeStream, currentPage, apiStatus, user]);
 
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
@@ -398,3 +412,5 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     </>
   );
 }
+
+    
