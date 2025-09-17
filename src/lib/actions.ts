@@ -8,7 +8,8 @@ import { intelligentTranscriptTagging } from '@/ai/flows/intelligent-transcript-
 import type { IntelligentTranscriptTaggingOutput } from '@/ai/flows/intelligent-transcript-tagging';
 import type { ApplicationStatus } from './definitions';
 import { updateApplicationStatus as updateStatus } from './data';
-import { getTokenStatus, getOrganisationDetails, getUserProfile, login as apiLogin } from './api';
+import { login as apiLogin, getTokenStatus } from '@/services/auth.api';
+import { getOrganisationDetails, getUserProfile } from '@/services/misc.api';
 
 const loginSchema = z.object({
   email: z.string().min(1, { message: 'Username is required.' }),
