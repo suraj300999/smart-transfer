@@ -132,7 +132,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
       });
       triggerCount(payload);
     }
-  }, [collegeStream, currentPage, apiStatus, user]);
+  }, [collegeStream, currentPage, apiStatus, user, triggerSearch, triggerCount]);
 
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
@@ -198,7 +198,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const isDataLoading = isLoading || isSearching || isCounting;
   const transformedApplications = transformData(applications, status);
 
-  const pageStart = currentPage * ITEMS_PER_PAGE + 1;
+  const pageStart = totalApplications > 0 ? currentPage * ITEMS_PER_PAGE + 1 : 0;
   const pageEnd = Math.min((currentPage + 1) * ITEMS_PER_PAGE, totalApplications);
 
   const totalPages = Math.ceil(totalApplications / ITEMS_PER_PAGE);
@@ -365,7 +365,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
             <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
                 {totalApplications > 0 && (
                     <div className="flex-1 text-muted-foreground">
-                        {pageStart} &ndash; {pageEnd} of {totalApplications}
+                        Showing {pageStart}-{pageEnd} of {totalApplications}
                     </div>
                 )}
                 <div className="flex items-center space-x-1">
@@ -412,5 +412,3 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     </>
   );
 }
-
-    
