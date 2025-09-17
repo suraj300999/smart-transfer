@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { HydratedApplication, ApplicationStatus } from '@/lib/definitions';
@@ -79,8 +79,14 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const { user } = useAppSelector((state) => state.auth);
   const collegeStream = useAppSelector((state) => state.filter.collegeStream);
   const [triggerSearch] = useLazySearchStudentApplicationsQuery();
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+
     if (collegeStream && user) {
       triggerSearch({
         organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
