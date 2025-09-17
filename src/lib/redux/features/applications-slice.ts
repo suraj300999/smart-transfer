@@ -5,12 +5,14 @@ interface ApplicationsState {
   data: { [key in ApplicationStatus]?: ApiApplication[] };
   loading: { [key in ApplicationStatus]?: boolean };
   error: { [key in ApplicationStatus]?: string | null };
+  total: { [key in ApplicationStatus]?: number };
 }
 
 const initialState: ApplicationsState = {
   data: {},
   loading: {},
   error: {},
+  total: {},
 };
 
 const statusMapping: { [key: string]: ApplicationStatus } = {
@@ -27,10 +29,11 @@ const applicationsSlice = createSlice({
   name: 'applications',
   initialState,
   reducers: {
-    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[] }>) {
+    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[], total: number }>) {
         const frontendStatus = statusMapping[action.payload.status];
         if (frontendStatus) {
             state.data[frontendStatus] = action.payload.data;
+            state.total[frontendStatus] = action.payload.total;
             state.loading[frontendStatus] = false;
             state.error[frontendStatus] = null;
         }
