@@ -21,6 +21,7 @@ const ALL_STATUSES = [
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
   const { isAuthenticated, user } = useAppSelector((state) => state.auth);
+  const collegeStream = useAppSelector((state) => state.filter.collegeStream);
   const [isSessionChecked, setIsSessionChecked] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -60,12 +61,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
         userData = session.userData;
       }
       
-      if (userData && !hasFetchedData.current) {
+      if (userData && collegeStream && !hasFetchedData.current) {
           hasFetchedData.current = true; // Mark as fetched
           for (const status of ALL_STATUSES) {
               searchStudentApplications({
                   organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
                   admissionStatus: status,
+                  collegeStream: collegeStream,
                   pagination: { pageNo: 0, totalSize: 0 },
               });
           }
@@ -77,7 +79,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     };
 
     checkSession();
-  }, [dispatch, isAuthenticated, user, router, pathname, searchStudentApplications]);
+  }, [dispatch, isAuthenticated, user, router, pathname, searchStudentApplications, collegeStream]);
 
   if (!isSessionChecked) {
     return null; 
