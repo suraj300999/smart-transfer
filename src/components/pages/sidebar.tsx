@@ -22,6 +22,7 @@ import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { useState } from 'react';
 import { Badge } from '../ui/badge';
 import { LyonLogo } from './logos/lyon-logo';
+import { Separator } from '../ui/separator';
 
 type NavItem = {
   href: string;
@@ -49,11 +50,11 @@ function SidebarContent({ counts }: SidebarContentProps) {
 
   return (
     <>
-      <div className="flex h-20 items-center justify-center border-b bg-card">
+      <div className="flex h-20 items-center justify-center bg-card">
         <LyonLogo className="h-12 w-auto" />
       </div>
 
-      <Collapsible defaultOpen={true}>
+      <Collapsible defaultOpen={true} className="border-t">
         <CollapsibleTrigger asChild>
             <Button variant="ghost" className="w-full justify-between rounded-none px-4 py-2 text-left text-lg font-bold text-accent hover:bg-primary/90 hover:text-accent bg-primary">
                 VAST
