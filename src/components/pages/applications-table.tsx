@@ -81,6 +81,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
   const collegeStream = useAppSelector((state) => state.filter.collegeStream);
+  const totalApplications = useAppSelector((state) => state.applications.total[status]) ?? 0;
   const [triggerSearch, { isFetching }] = useLazySearchStudentApplicationsQuery();
   const isInitialMount = useRef(true);
 
@@ -155,11 +156,11 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     setCurrentPage((prev) => prev + 1);
   };
 
-  const hasApplications = applications && applications.length > 0;
   const isDataLoading = isLoading || isFetching;
 
   const startItem = currentPage * ITEMS_PER_PAGE + 1;
   const endItem = startItem + applications.length - 1;
+  const hasNextPage = endItem < totalApplications;
 
   return (
     <>
@@ -211,7 +212,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
                         Loading applications...
                       </TableCell>
                     </TableRow>
-                  ) : hasApplications ? (
+                  ) : applications.length > 0 ? (
                     applications.map((app) => (
                       <TableRow key={app.id}>
                         <TableCell className="font-medium text-primary">
@@ -281,12 +282,12 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
               </Table>
             </div>
           <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
-              <span>{hasApplications ? `${startItem} - ${endItem}` : '0'} of many</span>
+              <span>{totalApplications > 0 ? `${startItem} – ${endItem} of ${totalApplications}` : '0 of 0'}</span>
               <div className="flex items-center space-x-1">
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handlePreviousPage} disabled={currentPage === 0 || isDataLoading}>
                       &lt;
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={applications.length < ITEMS_PER_PAGE || isDataLoading}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={!hasNextPage || isDataLoading}>
                       &gt;
                   </Button>
               </div>

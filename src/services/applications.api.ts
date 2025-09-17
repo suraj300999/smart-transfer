@@ -18,6 +18,11 @@ export type SearchPayload = {
     };
 };
 
+export type PaginatedApiResponse = {
+    content: ApiApplication[];
+    total: number;
+}
+
 export const applicationsApi = createApi({
   reducerPath: "applicationsApi",
   baseQuery: fetchBaseQuery({
@@ -32,7 +37,7 @@ export const applicationsApi = createApi({
     }
   }),
   endpoints: (builder) => ({
-    searchStudentApplications: builder.query<ApiApplication[], SearchPayload>({
+    searchStudentApplications: builder.query<PaginatedApiResponse, SearchPayload>({
       query: (body: SearchPayload) => {
         return {
           url: "/search",
@@ -43,8 +48,7 @@ export const applicationsApi = createApi({
       async onQueryStarted(arg, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          // The API returns an array directly, so we use `data` instead of `data.content`
-          dispatch(setData({ status: arg.admissionStatus, data: data }));
+          dispatch(setData({ status: arg.admissionStatus, data: data.content, total: data.total }));
         } catch (error) {
           console.error('Failed to fetch and set applications', error);
         }
