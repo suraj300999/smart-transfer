@@ -61,6 +61,7 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
         ]);
         
         const userData = {
+            ...data, // Pass the whole login response data
             token: token,
             userId: tokenStatus.userRef.id,
             username: tokenStatus.username,
