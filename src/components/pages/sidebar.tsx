@@ -49,26 +49,26 @@ function SidebarContent({ counts }: SidebarContentProps) {
 
   return (
     <>
-      <div className="h-20 flex items-center justify-center border-b bg-card">
+      <div className="flex h-20 items-center justify-center border-b bg-card">
         <LyonLogo className="h-12 w-auto" />
       </div>
 
       <Collapsible defaultOpen={true}>
         <CollapsibleTrigger asChild>
-            <Button variant="ghost" className="w-full justify-between px-4 py-2 text-left text-lg font-bold bg-primary text-accent hover:bg-primary/90 hover:text-accent rounded-none">
+            <Button variant="ghost" className="w-full justify-between rounded-none px-4 py-2 text-left text-lg font-bold text-accent hover:bg-primary/90 hover:text-accent bg-primary">
                 VAST
                 <ChevronDown className="h-5 w-5 text-accent" />
             </Button>
         </CollapsibleTrigger>
         <CollapsibleContent>
-            <nav className="flex flex-col flex-1">
+            <nav className="flex flex-1 flex-col">
                 {navItems.map((item) => (
                 <Link
                     key={item.href}
                     href={item.href}
                     className={cn(
-                    'flex items-center justify-between gap-3 px-4 py-3 text-muted-foreground transition-all hover:text-primary border-b',
-                     pathname === item.href && 'bg-primary/10 text-primary border-l-4 border-primary font-semibold'
+                    'flex items-center justify-between gap-3 border-b px-4 py-3 text-muted-foreground transition-all hover:text-primary',
+                     pathname === item.href && 'border-l-4 border-primary bg-primary/10 font-semibold text-primary'
                     )}
                 >
                     <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
       </Collapsible>
       
       <div className="mt-auto p-4">
-         <p className="text-xs text-muted-foreground text-center">
+         <p className="text-center text-xs text-muted-foreground">
             Copyright &copy; 2025 Virtue Analytics Inc.
             <br />
             All Rights Reserved.
@@ -120,7 +120,7 @@ export function MobileSidebar({ counts }: SidebarProps) {
           <span className="sr-only">Toggle navigation menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-72 p-0 flex flex-col">
+      <SheetContent side="left" className="flex w-72 flex-col p-0">
         <SidebarContent counts={counts} />
       </SheetContent>
     </Sheet>
