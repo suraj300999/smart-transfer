@@ -153,6 +153,10 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     }
   };
   
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
   const handlePreviousPage = () => {
     setCurrentPage((prev) => Math.max(0, prev - 1));
   };
@@ -167,6 +171,44 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
 
   const pageStart = currentPage * ITEMS_PER_PAGE + 1;
   const pageEnd = Math.min((currentPage + 1) * ITEMS_PER_PAGE, totalApplications);
+
+  const totalPages = Math.ceil(totalApplications / ITEMS_PER_PAGE);
+
+  const renderPageNumbers = () => {
+    const pageNumbers = [];
+    // Always show first page
+    pageNumbers.push(0);
+
+    // Show pages around current page
+    let startPage = Math.max(1, currentPage - 1);
+    let endPage = Math.min(totalPages - 2, currentPage + 1);
+
+    if (currentPage < 3) {
+      endPage = Math.min(totalPages - 2, 3);
+    }
+    if (currentPage > totalPages - 4) {
+      startPage = Math.max(1, totalPages - 4);
+    }
+
+    if (startPage > 1) {
+      pageNumbers.push(-1); // Ellipsis
+    }
+
+    for (let i = startPage; i <= endPage; i++) {
+      pageNumbers.push(i);
+    }
+
+    if (endPage < totalPages - 2) {
+      pageNumbers.push(-1); // Ellipsis
+    }
+
+    // Always show last page
+    if (totalPages > 1) {
+      pageNumbers.push(totalPages - 1);
+    }
+    
+    return pageNumbers.filter((n, i) => pageNumbers.indexOf(n) === i); // remove duplicates
+  };
 
 
   return (
@@ -288,21 +330,37 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
                 </TableBody>
               </Table>
             </div>
-          <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
-             {totalApplications > 0 && (
-                <div className="flex-1 text-muted-foreground">
-                    {pageStart} &ndash; {pageEnd} of {totalApplications}
+            <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
+                {totalApplications > 0 && (
+                    <div className="flex-1 text-muted-foreground">
+                        {pageStart} &ndash; {pageEnd} of {totalApplications}
+                    </div>
+                )}
+                <div className="flex items-center space-x-1">
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handlePreviousPage} disabled={currentPage === 0 || isDataLoading}>
+                        &lt;
+                    </Button>
+                    {totalPages > 1 && renderPageNumbers().map((page, index) =>
+                        page === -1 ? (
+                            <span key={`ellipsis-${index}`} className="px-2">...</span>
+                        ) : (
+                            <Button
+                                key={page}
+                                variant={currentPage === page ? 'default' : 'ghost'}
+                                size="icon"
+                                className="h-8 w-8"
+                                onClick={() => handlePageChange(page)}
+                                disabled={isDataLoading}
+                            >
+                                {page + 1}
+                            </Button>
+                        )
+                    )}
+                    <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={(currentPage + 1) * ITEMS_PER_PAGE >= totalApplications || isDataLoading}>
+                        &gt;
+                    </Button>
                 </div>
-              )}
-              <div className="flex items-center space-x-1">
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handlePreviousPage} disabled={currentPage === 0 || isDataLoading}>
-                      &lt;
-                  </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={(currentPage + 1) * ITEMS_PER_PAGE >= totalApplications || isDataLoading}>
-                      &gt;
-                  </Button>
-              </div>
-          </div>
+            </div>
         </div>
       </div>
 
