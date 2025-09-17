@@ -18,7 +18,6 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
     "incomplete": "Pending",
     "kph-pch-review": "Reviewed",
     "review-deny": "Registrar Review",
-    "faculty": "Waitlisted",
     "admissible": "Approved",
     "review-eop": "Waitlisted",
     "denied": "Rejected",

@@ -12,7 +12,7 @@ const ALL_STATUSES = [
     'incomplete',
     'kph-pch-review',
     'review-deny',
-    'faculty',
+    'waitlist',
     'admissible',
     'review-eop',
     'denied'
