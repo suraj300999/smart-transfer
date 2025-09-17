@@ -2,24 +2,10 @@
 'use client';
 import { ApplicationsTable } from '@/components/pages/applications-table';
 import { useAppSelector } from '@/lib/redux/hooks';
-import type { ApiApplication, ApplicationStatus, HydratedApplication } from '@/lib/definitions';
+import type { ApplicationStatus } from '@/lib/definitions';
 
 const STATUS: ApplicationStatus = 'Reviewed';
 const API_STATUS = 'kph-pch-review';
-
-const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): HydratedApplication[] => {
-  return data.map(app => ({
-    id: app.id,
-    studentId: app.applicationId,
-    status: status,
-    studentName: `${app.firstName} ${app.lastName}`,
-    firstName: app.firstName,
-    lastName: app.lastName,
-    gpa: app.gpa,
-    act: app.act,
-    counselor: app.counselorName,
-  }));
-};
 
 export default function MappedApplicationsPage() {
   const applicationData = useAppSelector((state) => state.applications.data[STATUS]);
@@ -33,7 +19,7 @@ export default function MappedApplicationsPage() {
   return (
     <ApplicationsTable
       title="Mapped Applications"
-      applications={transformData(applicationData, STATUS)}
+      applications={applicationData || []}
       status={STATUS}
       isLoading={isLoading}
       apiStatus={API_STATUS}

@@ -24,7 +24,7 @@ import { useLazySearchStudentApplicationsQuery, useLazyCountStudentApplicationsQ
 
 type ApplicationsTableProps = {
   title: string;
-  applications: HydratedApplication[];
+  applications: ApiApplication[];
   status: ApplicationStatus;
   isLoading: boolean;
   apiStatus: string;
@@ -60,6 +60,20 @@ const reverseCollegeStreamMapping: { [key: string]: string } = {
     "Communication": "education-social-work",
     "Nursing": "health-sciences",
 }
+
+const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): HydratedApplication[] => {
+  return data.map(app => ({
+    id: app.id,
+    studentId: app.applicationId,
+    status: status,
+    studentName: `${app.firstName} ${app.lastName}`,
+    firstName: app.firstName,
+    lastName: app.lastName,
+    gpa: app.gpa,
+    act: app.act,
+    counselor: app.counselorName,
+  }));
+};
 
 function SortableHeader({ label }: { label: string }) {
     return (
@@ -168,6 +182,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   };
 
   const isDataLoading = isLoading || isSearching || isCounting;
+  const transformedApplications = transformData(applications, status);
 
   const pageStart = currentPage * ITEMS_PER_PAGE + 1;
   const pageEnd = Math.min((currentPage + 1) * ITEMS_PER_PAGE, totalApplications);
@@ -264,8 +279,8 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
                         Loading applications...
                       </TableCell>
                     </TableRow>
-                  ) : applications.length > 0 ? (
-                    applications.map((app) => (
+                  ) : transformedApplications.length > 0 ? (
+                    transformedApplications.map((app) => (
                       <TableRow key={app.id}>
                         <TableCell className="font-medium text-primary">
                           <Button variant="link" className="p-0 h-auto" onClick={() => setSelectedApplication(app)}>
