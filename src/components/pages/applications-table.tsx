@@ -7,14 +7,13 @@ import { usePathname } from 'next/navigation';
 import type { Student, StudentApplication, ApplicationStatus } from '@/lib/definitions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
-import { ArrowUpDown, CheckCircle, Download, MoreHorizontal, SlidersHorizontal } from 'lucide-react';
+import { ArrowUpDown, CheckCircle, Download, MoreHorizontal } from 'lucide-react';
 import { MoveStudentDialog } from '../modals/move-student-dialog';
 import { AdmissionsCard } from '../modals/admissions-card';
 import { useToast } from '@/hooks/use-toast';
@@ -52,6 +51,15 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
     "Waitlist": "Waitlisted",
     "Denied": "Rejected"
 };
+
+function SortableHeader({ label }: { label: string }) {
+    return (
+        <div className="flex items-center gap-2 cursor-pointer">
+            {label}
+            <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
+        </div>
+    )
+}
 
 export function ApplicationsTable({ title, applications }: ApplicationsTableProps) {
   const [dialogState, setDialogState] = useState<DialogState | null>(null);
@@ -107,7 +115,7 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
            <div className="flex items-center gap-4">
               <Select defaultValue="social-work">
-                  <SelectTrigger className="w-auto min-w-[200px] border-0 border-b-2 rounded-none focus:ring-0 focus:ring-offset-0">
+                  <SelectTrigger className="w-auto min-w-[200px] border-0 border-b-2 rounded-none focus:ring-0 focus:ring-offset-0 bg-transparent">
                       <SelectValue placeholder="Select Department" />
                   </SelectTrigger>
                   <SelectContent>
@@ -121,43 +129,26 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                   <Switch id="test-policy" checked={!isTestOptional} onCheckedChange={(checked) => setIsTestOptional(!checked)} />
                   <Label htmlFor="test-policy" className={isTestOptional ? 'text-muted-foreground' : ''}>Test Mandatory</Label>
               </div>
-              <Input placeholder="Search" className="w-48 border-0 border-b-2 rounded-none focus-visible:ring-0 focus-visible:ring-offset-0" />
+              <Input placeholder="Search" className="w-48 border-0 border-b-2 rounded-none focus-visible:ring-0 focus-visible:ring-offset-0 bg-transparent" />
               <Button variant="ghost" size="icon">
                   <Download className="h-5 w-5" />
               </Button>
           </div>
         </header>
 
-        <Card>
-          <CardContent className="p-0">
+        <div>
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>
-                  <TableRow>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">Application Id <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">First Name <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">Last Name <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">ACT <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">GPA <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">Map <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead>
-                        <Button variant="ghost" size="sm">Admission Counselor <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
-                    <TableHead className="text-center">
-                        <Button variant="ghost" size="sm">Action <ArrowUpDown className="ml-2 h-4 w-4" /></Button>
-                    </TableHead>
+                  <TableRow className="hover:bg-transparent">
+                    <TableHead><SortableHeader label="Application Id" /></TableHead>
+                    <TableHead><SortableHeader label="First Name" /></TableHead>
+                    <TableHead><SortableHeader label="Last Name" /></TableHead>
+                    <TableHead><SortableHeader label="ACT" /></TableHead>
+                    <TableHead><SortableHeader label="GPA" /></TableHead>
+                    <TableHead><SortableHeader label="Map" /></TableHead>
+                    <TableHead><SortableHeader label="Admission Counselor" /></TableHead>
+                    <TableHead className="text-center"><SortableHeader label="Action" /></TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -179,11 +170,9 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                         <TableCell>{app.gpa || '-'}</TableCell>
                         <TableCell>
                           {app.status === 'Reviewed' ? (
-                            <Badge variant="accent" className="bg-accent/10 text-accent-foreground border-accent/20">
-                              <Link href={`/applications/${app.studentId}/mapped`}>
-                                <CheckCircle className="mr-2 h-4 w-4 text-accent" />
+                            <Badge variant="outline" className="text-green-600 border-green-600 bg-green-50">
+                                <CheckCircle className="mr-2 h-4 w-4" />
                                 Mapped
-                              </Link>
                             </Badge>
                           ) : (
                             <Button variant="outline" size="sm" asChild>
@@ -232,19 +221,18 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
                 </TableBody>
               </Table>
             </div>
-          </CardContent>
           <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
               <span>{hasApplications ? `1 - ${applications.length}`: '0'} of {applications.length}</span>
               <div className="flex items-center space-x-1">
-                  <Button variant="outline" size="icon" className="h-8 w-8" disabled={!hasApplications}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" disabled={!hasApplications}>
                       &lt;
                   </Button>
-                  <Button variant="outline" size="icon" className="h-8 w-8" disabled={!hasApplications}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" disabled={!hasApplications}>
                       &gt;
                   </Button>
               </div>
           </div>
-        </Card>
+        </div>
       </div>
 
       <MoveStudentDialog
@@ -263,3 +251,5 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
     </>
   );
 }
+
+    
