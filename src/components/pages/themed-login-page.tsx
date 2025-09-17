@@ -12,8 +12,8 @@ import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { LyonLogo } from './logos/lyon-logo';
 import { VirtueLogo } from './logos/virtue-logo';
 import { Separator } from '@/components/ui/separator';
-import { useAppDispatch } from '@/lib/hooks';
-import { loginSuccess } from '@/lib/features/auth/auth-slice';
+import { useAppDispatch } from '@/lib/redux/hooks';
+import { loginSuccess } from '@/lib/redux/features/auth/auth-slice';
 
 type Theme = {
   name: string;
