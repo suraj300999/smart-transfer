@@ -1,7 +1,8 @@
+
 'use client';
 
 import { AlertTriangle, CloudUpload } from 'lucide-react';
-import { Alert, AlertDescription } from './ui/alert';
+import { Alert, AlertDescription } from '../ui/alert';
 
 type FileDropzoneProps = {
   title?: string;

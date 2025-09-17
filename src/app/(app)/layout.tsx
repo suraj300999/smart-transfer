@@ -1,5 +1,5 @@
 
-import { AppSidebar, MobileSidebar } from '@/components/sidebar';
+import { AppSidebar, MobileSidebar } from '@/components/pages/sidebar';
 import { UserCircle } from 'lucide-react';
 import { getApplications } from '@/lib/data';
 import type { ApplicationStatus } from '@/lib/definitions';

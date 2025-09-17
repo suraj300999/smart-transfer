@@ -11,9 +11,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { TranscriptViewer } from '@/components/transcript-viewer';
-import { TranscriptUploader } from '@/components/transcript-uploader';
-import { GradeSummaryTable } from '@/components/grade-summary-table';
+import { TranscriptViewer } from '@/components/pages/transcript-viewer';
+import { TranscriptUploader } from '@/components/pages/transcript-uploader';
+import { GradeSummaryTable } from '@/components/pages/grade-summary-table';
 import { ShareReportDialog } from '@/components/modals/share-report-dialog';
 
 export default function MappedTranscriptPage({ params: paramsPromise }: { params: Promise<{ id: string }> }) {

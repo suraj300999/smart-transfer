@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -9,8 +10,8 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { FileDropzone } from './file-dropzone';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './ui/select';
+import { FileDropzone } from '../pages/file-dropzone';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 export function TranscriptUploader() {
   return (

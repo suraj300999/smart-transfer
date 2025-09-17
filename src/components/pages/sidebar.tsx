@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -17,10 +18,10 @@ import {
   ChevronDown,
   Menu
 } from 'lucide-react';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from './ui/collapsible';
-import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
+import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { useState } from 'react';
-import { Badge } from './ui/badge';
+import { Badge } from '../ui/badge';
 
 type NavItem = {
   href: string;

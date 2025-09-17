@@ -11,7 +11,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { LyonLogo } from './logos/lyon-logo';
 import { VirtueLogo } from './logos/virtue-logo';
-import { Separator } from './ui/separator';
+import { Separator } from '@/components/ui/separator';
 import { useAppDispatch } from '@/lib/hooks';
 import { loginSuccess } from '@/lib/features/auth/auth-slice';
 
@@ -47,9 +47,10 @@ export function ThemedLoginPage({ theme }: { theme: Theme }) {
       <form action={dispatchAction}>
         <Card>
           <CardContent className="p-8 space-y-6">
-            <div className="flex justify-center pb-6 border-b border-blue-200">
+            <div className="flex justify-center pb-6">
               {LogoComponent && <LogoComponent />}
             </div>
+            <Separator className="bg-blue-200" />
             <div className="text-center">
                 <h2 className="font-semibold">Virtue Analytics Smart Transcripts (VAST)</h2>
             </div>

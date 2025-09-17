@@ -15,8 +15,8 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, DropdownMenuPortal } from '@/components/ui/dropdown-menu';
 import { ArrowUpDown, CheckCircle, Download, MoreHorizontal, SlidersHorizontal, UserCircle } from 'lucide-react';
-import { MoveStudentDialog } from './modals/move-student-dialog';
-import { AdmissionsCard } from './modals/admissions-card';
+import { MoveStudentDialog } from '../modals/move-student-dialog';
+import { AdmissionsCard } from '../modals/admissions-card';
 import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
 

@@ -1,5 +1,5 @@
 import { getHydratedApplications } from '@/lib/data';
-import { ApplicationsTable } from '@/components/applications-table';
+import { ApplicationsTable } from '@/components/pages/applications-table';
 
 export const dynamic = 'force-dynamic';
 

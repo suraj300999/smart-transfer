@@ -1,4 +1,4 @@
-import { ThemedLoginPage } from '@/components/themed-login-page';
+import { ThemedLoginPage } from '@/components/pages/themed-login-page';
 import themes from '@/lib/themes.json';
 import { notFound } from 'next/navigation';
 
