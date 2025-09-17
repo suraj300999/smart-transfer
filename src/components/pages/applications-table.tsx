@@ -20,7 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
 import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
 import { setCollegeStream } from '@/lib/redux/features/filter-slice';
-import { useLazySearchStudentApplicationsQuery } from '@/services/applications.api';
+import { useLazySearchStudentApplicationsQuery, useLazyCountStudentApplicationsQuery } from '@/services/applications.api';
 
 type ApplicationsTableProps = {
   title: string;
@@ -82,7 +82,8 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const { user } = useAppSelector((state) => state.auth);
   const collegeStream = useAppSelector((state) => state.filter.collegeStream);
   const totalApplications = useAppSelector((state) => state.applications.total[status]) ?? 0;
-  const [triggerSearch, { isFetching }] = useLazySearchStudentApplicationsQuery();
+  const [triggerSearch, { isFetching: isSearching }] = useLazySearchStudentApplicationsQuery();
+  const [triggerCount, { isFetching: isCounting }] = useLazyCountStudentApplicationsQuery();
   const isInitialMount = useRef(true);
 
   useEffect(() => {
@@ -92,14 +93,18 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     }
 
     if (user) {
-      triggerSearch({
+      const payload = {
         organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
         admissionStatus: apiStatus,
         collegeStream: collegeStream,
+      };
+      triggerSearch({
+        ...payload,
         pagination: { pageNo: currentPage, totalSize: ITEMS_PER_PAGE },
       });
+      triggerCount(payload);
     }
-  }, [collegeStream, currentPage, apiStatus, triggerSearch, user]);
+  }, [collegeStream, currentPage, apiStatus, triggerSearch, triggerCount, user]);
 
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
@@ -158,7 +163,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
     }
   };
 
-  const isDataLoading = isLoading || isFetching;
+  const isDataLoading = isLoading || isSearching || isCounting;
 
   const pageStart = currentPage * ITEMS_PER_PAGE + 1;
   const pageEnd = Math.min((currentPage + 1) * ITEMS_PER_PAGE, totalApplications);

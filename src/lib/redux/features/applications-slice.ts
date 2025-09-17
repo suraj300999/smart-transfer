@@ -29,13 +29,18 @@ const applicationsSlice = createSlice({
   name: 'applications',
   initialState,
   reducers: {
-    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[], total: number }>) {
+    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[]}>) {
         const frontendStatus = statusMapping[action.payload.status];
         if (frontendStatus) {
             state.data[frontendStatus] = action.payload.data;
-            state.total[frontendStatus] = action.payload.total;
             state.loading[frontendStatus] = false;
             state.error[frontendStatus] = null;
+        }
+    },
+    setTotal(state, action: PayloadAction<{ status: string, total: number }>) {
+        const frontendStatus = statusMapping[action.payload.status];
+        if (frontendStatus) {
+            state.total[frontendStatus] = action.payload.total;
         }
     },
     setLoading(state, action: PayloadAction<{ status: string, isLoading: boolean }>) {
@@ -54,5 +59,5 @@ const applicationsSlice = createSlice({
   },
 });
 
-export const { setData, setLoading, setError } = applicationsSlice.actions;
+export const { setData, setTotal, setLoading, setError } = applicationsSlice.actions;
 export default applicationsSlice.reducer;

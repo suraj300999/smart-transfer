@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
 import { loginSuccess } from '@/lib/redux/features/auth-slice';
 import { revalidateSession } from '@/lib/actions';
 import { usePathname, useRouter } from 'next/navigation';
-import { useLazySearchStudentApplicationsQuery } from '@/services/applications.api';
+import { useLazySearchStudentApplicationsQuery, useLazyCountStudentApplicationsQuery } from '@/services/applications.api';
 
 const ALL_STATUSES = [
     'incomplete',
@@ -28,6 +28,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const [triggerSearch] = useLazySearchStudentApplicationsQuery();
+  const [triggerCount] = useLazyCountStudentApplicationsQuery();
   const hasFetchedData = useRef(false);
 
   useEffect(() => {
@@ -66,12 +67,16 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       if (userData && collegeStream && !hasFetchedData.current) {
           hasFetchedData.current = true; // Mark as fetched
           for (const status of ALL_STATUSES) {
-              triggerSearch({
+              const payload = {
                   organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
                   admissionStatus: status,
                   collegeStream: collegeStream,
+              };
+              triggerSearch({
+                  ...payload,
                   pagination: { pageNo: 0, totalSize: ITEMS_PER_PAGE },
               });
+              triggerCount(payload);
           }
       } else if (!session.userData && !isAuthPage) {
         router.push('/lyon/login');
@@ -81,7 +86,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     };
 
     checkSession();
-  }, [dispatch, isAuthenticated, user, router, pathname, triggerSearch, collegeStream]);
+  }, [dispatch, isAuthenticated, user, router, pathname, triggerSearch, triggerCount, collegeStream]);
 
   if (!isSessionChecked) {
     return null; 

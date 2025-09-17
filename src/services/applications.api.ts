@@ -2,7 +2,7 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { getCurrentUrl } from '@/lib/config';
 import type { RootState } from "@/lib/redux/store";
-import { setData } from "@/lib/redux/features/applications-slice";
+import { setData, setTotal } from "@/lib/redux/features/applications-slice";
 import type { ApiApplication } from "@/lib/definitions";
 
 export type SearchPayload = {
@@ -18,10 +18,14 @@ export type SearchPayload = {
     };
 };
 
-export type PaginatedApiResponse = {
-    content: ApiApplication[];
-    totalElements: number;
-};
+export type CountPayload = {
+    organisation: {
+        organisationId: string;
+        name: string;
+    };
+    admissionStatus: string;
+    collegeStream?: string;
+}
 
 export const applicationsApi = createApi({
   reducerPath: "applicationsApi",
@@ -37,7 +41,7 @@ export const applicationsApi = createApi({
     }
   }),
   endpoints: (builder) => ({
-    searchStudentApplications: builder.query<PaginatedApiResponse, SearchPayload>({
+    searchStudentApplications: builder.query<ApiApplication[], SearchPayload>({
       query: (body: SearchPayload) => {
         return {
           url: "/search",
@@ -50,15 +54,32 @@ export const applicationsApi = createApi({
           const { data } = await queryFulfilled;
           dispatch(setData({ 
             status: arg.admissionStatus, 
-            data: data.content,
-            total: data.totalElements
+            data: data,
           }));
         } catch (error) {
           console.error('Failed to fetch and set applications', error);
         }
       },
     }),
+    countStudentApplications: builder.query<number, CountPayload>({
+        query: (body: CountPayload) => ({
+            url: '/count',
+            method: 'POST',
+            body,
+        }),
+        async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+            try {
+                const { data } = await queryFulfilled;
+                dispatch(setTotal({
+                    status: arg.admissionStatus,
+                    total: data,
+                }));
+            } catch (error) {
+                console.error('Failed to fetch application count', error);
+            }
+        }
+    })
   }),
 });
 
-export const { useLazySearchStudentApplicationsQuery, useSearchStudentApplicationsQuery } = applicationsApi;
+export const { useLazySearchStudentApplicationsQuery, useLazyCountStudentApplicationsQuery } = applicationsApi;
