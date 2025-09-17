@@ -48,22 +48,8 @@ const applicationsSlice = createSlice({
           const frontendStatus = statusMapping[apiStatus];
           if (frontendStatus) {
             state.loading[frontendStatus] = false;
-            // When data comes in for a status, append it if data already exists
-            // This handles multiple api statuses mapping to the same frontend status
-            const existingData = state.data[frontendStatus] || [];
-            const newData = action.payload.content; // Correctly access the 'content' property
-            const combinedData = [...existingData];
-            const existingIds = new Set(existingData.map(app => app.id));
-            
-            if (newData) {
-                newData.forEach(app => {
-                  if (!existingIds.has(app.id)) {
-                    combinedData.push(app);
-                  }
-                });
-            }
-
-            state.data[frontendStatus] = combinedData;
+            // Directly set the data from the payload, replacing any existing data.
+            state.data[frontendStatus] = action.payload.content;
           }
         }
       )
