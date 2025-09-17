@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { HydratedApplication, ApplicationStatus } from '@/lib/definitions';
+import type { HydratedApplication, ApplicationStatus, ApiApplication } from '@/lib/definitions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -81,7 +81,6 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
   const collegeStream = useAppSelector((state) => state.filter.collegeStream);
-  const totalApplications = useAppSelector((state) => state.applications.total[status]) ?? 0;
   const [triggerSearch, { isFetching }] = useLazySearchStudentApplicationsQuery();
   const isInitialMount = useRef(true);
 
@@ -157,10 +156,6 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   };
 
   const isDataLoading = isLoading || isFetching;
-
-  const startItem = currentPage * ITEMS_PER_PAGE + 1;
-  const endItem = startItem + applications.length - 1;
-  const hasNextPage = endItem < totalApplications;
 
   return (
     <>
@@ -282,12 +277,11 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
               </Table>
             </div>
           <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
-              <span>{totalApplications > 0 ? `${startItem} – ${endItem} of ${totalApplications}` : '0 of 0'}</span>
               <div className="flex items-center space-x-1">
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handlePreviousPage} disabled={currentPage === 0 || isDataLoading}>
                       &lt;
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={!hasNextPage || isDataLoading}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={applications.length < ITEMS_PER_PAGE || isDataLoading}>
                       &gt;
                   </Button>
               </div>

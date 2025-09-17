@@ -3,14 +3,12 @@ import type { ApiApplication, ApplicationStatus } from '@/lib/definitions';
 
 interface ApplicationsState {
   data: { [key in ApplicationStatus]?: ApiApplication[] };
-  total: { [key in ApplicationStatus]?: number };
   loading: { [key in ApplicationStatus]?: boolean };
   error: { [key in ApplicationStatus]?: string | null };
 }
 
 const initialState: ApplicationsState = {
   data: {},
-  total: {},
   loading: {},
   error: {},
 };
@@ -29,11 +27,10 @@ const applicationsSlice = createSlice({
   name: 'applications',
   initialState,
   reducers: {
-    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[], total: number }>) {
+    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[] }>) {
         const frontendStatus = statusMapping[action.payload.status];
         if (frontendStatus) {
             state.data[frontendStatus] = action.payload.data;
-            state.total[frontendStatus] = action.payload.total;
             state.loading[frontendStatus] = false;
             state.error[frontendStatus] = null;
         }
