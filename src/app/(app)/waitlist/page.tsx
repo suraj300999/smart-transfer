@@ -7,7 +7,7 @@ import { useAppSelector } from '@/lib/redux/hooks';
 import type { ApiApplication, ApplicationStatus, HydratedApplication } from '@/lib/definitions';
 
 const STATUS: ApplicationStatus = 'Waitlisted';
-const API_STATUSES = ['review-eop', 'faculty'];
+const API_STATUS = 'review-eop';
 
 const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): HydratedApplication[] => {
   return data.map(app => ({
@@ -31,13 +31,11 @@ export default function WaitlistPage() {
 
   useEffect(() => {
     if (collegeStream) {
-      API_STATUSES.forEach(apiStatus => {
-        searchStudentApplications({
-          organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
-          admissionStatus: apiStatus,
-          collegeStream: collegeStream,
-          pagination: { pageNo: 0, totalSize: 0 },
-        });
+      searchStudentApplications({
+        organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
+        admissionStatus: API_STATUS,
+        collegeStream: collegeStream,
+        pagination: { pageNo: 0, totalSize: 0 },
       });
     }
   }, [collegeStream, searchStudentApplications]);
@@ -52,7 +50,7 @@ export default function WaitlistPage() {
       applications={transformData(applicationData, STATUS)}
       status={STATUS}
       isLoading={isLoading || !applicationData}
-      apiStatus={'review-eop'}
+      apiStatus={API_STATUS}
     />
   );
 }
