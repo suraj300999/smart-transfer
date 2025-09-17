@@ -24,19 +24,16 @@ const transformData = (data: ApiApplication[] = [], status: ApplicationStatus): 
 
 export default function FacultyReviewPage() {
   const [searchStudentApplications, { isLoading }] = useSearchStudentApplicationsMutation();
-  const user = useAppSelector((state) => state.auth.user);
   const applicationData = useAppSelector((state) => state.applications.data[STATUS]);
   const error = useAppSelector((state) => state.applications.error[STATUS]);
 
   const handleFilterChange = (filters: { collegeStream?: string } = {}) => {
-    if (user?.orgRef?.id) {
-      searchStudentApplications({
-        organisation: { organisationId: user.orgRef.id },
-        admissionStatus: API_STATUS,
-        collegeStream: filters.collegeStream,
-        pagination: { pageNo: 0, totalSize: 0 },
-      });
-    }
+    searchStudentApplications({
+      organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0" },
+      admissionStatus: API_STATUS,
+      collegeStream: filters.collegeStream,
+      pagination: { pageNo: 0, totalSize: 0 },
+    });
   };
   
   if (error) {
