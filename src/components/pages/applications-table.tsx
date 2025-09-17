@@ -20,7 +20,7 @@ import { useToast } from '@/hooks/use-toast';
 import { updateApplicationStatus } from '@/lib/actions';
 import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
 import { setCollegeStream } from '@/lib/redux/features/filter-slice';
-import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
+import { useLazySearchStudentApplicationsQuery } from '@/services/applications.api';
 
 type ApplicationsTableProps = {
   title: string;
@@ -76,19 +76,20 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const [isTestOptional, setIsTestOptional] = useState(true);
   
   const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.auth);
   const collegeStream = useAppSelector((state) => state.filter.collegeStream);
-  const [searchStudentApplications] = useSearchStudentApplicationsMutation();
+  const [triggerSearch] = useLazySearchStudentApplicationsQuery();
 
   useEffect(() => {
-    if (collegeStream) {
-      searchStudentApplications({
+    if (collegeStream && user) {
+      triggerSearch({
         organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
         admissionStatus: apiStatus,
         collegeStream: collegeStream,
         pagination: { pageNo: 0, totalSize: 0 },
       });
     }
-  }, [collegeStream, apiStatus, searchStudentApplications]);
+  }, [collegeStream, apiStatus, triggerSearch, user]);
 
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {

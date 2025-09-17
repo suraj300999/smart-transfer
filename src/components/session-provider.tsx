@@ -6,7 +6,7 @@ import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
 import { loginSuccess } from '@/lib/redux/features/auth-slice';
 import { revalidateSession } from '@/lib/actions';
 import { usePathname, useRouter } from 'next/navigation';
-import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
+import { useLazySearchStudentApplicationsQuery } from '@/services/applications.api';
 
 const ALL_STATUSES = [
     'incomplete',
@@ -25,7 +25,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const [isSessionChecked, setIsSessionChecked] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
-  const [searchStudentApplications] = useSearchStudentApplicationsMutation();
+  const [triggerSearch] = useLazySearchStudentApplicationsQuery();
   const hasFetchedData = useRef(false);
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
       if (userData && collegeStream && !hasFetchedData.current) {
           hasFetchedData.current = true; // Mark as fetched
           for (const status of ALL_STATUSES) {
-              searchStudentApplications({
+              triggerSearch({
                   organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
                   admissionStatus: status,
                   collegeStream: collegeStream,
@@ -79,7 +79,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     };
 
     checkSession();
-  }, [dispatch, isAuthenticated, user, router, pathname, searchStudentApplications, collegeStream]);
+  }, [dispatch, isAuthenticated, user, router, pathname, triggerSearch, collegeStream]);
 
   if (!isSessionChecked) {
     return null; 

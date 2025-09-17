@@ -5,6 +5,7 @@ import type { RootState } from "@/lib/redux/store";
 export type SearchPayload = {
     organisation: {
         organisationId: string;
+        name: string;
     };
     admissionStatus: string;
     collegeStream?: string;
@@ -28,7 +29,7 @@ export const applicationsApi = createApi({
     }
   }),
   endpoints: (builder) => ({
-    searchStudentApplications: builder.mutation({
+    searchStudentApplications: builder.query({
       query: (body: SearchPayload) => {
         return {
           url: "/search",
@@ -40,4 +41,4 @@ export const applicationsApi = createApi({
   }),
 });
 
-export const { useSearchStudentApplicationsMutation } = applicationsApi;
+export const { useSearchStudentApplicationsQuery, useLazySearchStudentApplicationsQuery } = applicationsApi;
