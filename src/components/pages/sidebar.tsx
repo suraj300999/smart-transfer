@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
-  Home,
   FileText,
   Map,
   ClipboardList,
@@ -30,7 +29,6 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: '/', label: 'Home', icon: Home },
   { href: '/applications', label: 'Incoming Applications', icon: FileText },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
   { href: '/registrar-review', label: 'Registrar Review', icon: ClipboardList },
@@ -46,7 +44,6 @@ type SidebarContentProps = {
 
 function SidebarContent({ counts }: SidebarContentProps) {
   const pathname = usePathname();
-  const isRoot = pathname === '/';
 
   return (
     <>
@@ -70,7 +67,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                     href={item.href}
                     className={cn(
                     'flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-muted',
-                     (pathname === item.href || (isRoot && item.href === '/')) && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
+                     pathname === item.href && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
                     )}
                 >
                     <div className="flex items-center gap-3">
