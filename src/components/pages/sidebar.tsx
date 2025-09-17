@@ -16,7 +16,9 @@ import {
   Ban,
   BookOpen,
   ChevronDown,
-  Menu
+  Menu,
+  GraduationCap,
+  Network
 } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/collapsible';
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
@@ -30,12 +32,13 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { href: '/applications', label: 'Incoming Applications', icon: FileText },
+  { href: '/', label: 'Home', icon: Home },
+  { href: '/applications', label: 'Incoming Applications', icon: Network },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
-  { href: '/registrar-review', label: 'Registrar Review', icon: ClipboardList },
-  { href: '/faculty-review', label: "Faculty's Review", icon: Users },
-  { href: '/finalized-applications', label: 'Finalized Applications', icon: CheckSquare },
-  { href: '/waitlist', label: 'Waitlist', icon: Clock },
+  { href: '/registrar-review', label: 'Registrar Review', icon: Map },
+  { href: '/faculty-review', label: "Faculty's Review", icon: ClipboardList },
+  { href: '/finalized-applications', label: 'Finalized Applications', icon: Users },
+  { href: '/waitlist', label: 'Waitlist', icon: GraduationCap },
   { href: '/denied', label: 'Denied', icon: Ban },
 ];
 
@@ -75,7 +78,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                         <item.icon className="h-5 w-5" />
                         {item.label}
                     </div>
-                    {counts[item.label] > 0 && (
+                    {item.label in counts && counts[item.label] > 0 && (
                         <Badge variant="secondary" className="px-2 py-0.5 text-xs font-semibold">
                             {counts[item.label]}
                         </Badge>

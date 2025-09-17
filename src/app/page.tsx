@@ -7,7 +7,7 @@ export default function RootPage() {
   const authToken = cookieStore.get('auth_token');
 
   if (authToken) {
-    redirect('/applications');
+    redirect('/');
   } else {
     redirect('/lyon/login');
   }
