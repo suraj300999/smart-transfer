@@ -1,7 +1,6 @@
 
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
-import { getApplicationCounts } from '@/lib/data';
 import { AppSidebar, MobileSidebar } from '@/components/pages/sidebar';
 import { UserNav } from '@/components/pages/user-nav';
 import { LyonLogo } from '@/components/pages/logos/lyon-logo';
@@ -19,14 +18,12 @@ export default function AppLayout({
   if (!authToken) {
     redirect('/lyon/login');
   }
-  
-  const applicationCounts = getApplicationCounts();
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-muted/40">
        <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b bg-background px-4 sm:px-6">
         <div className="flex items-center gap-4">
-          <MobileSidebar counts={applicationCounts} />
+          <MobileSidebar />
           <LyonLogo />
         </div>
         <div className="flex items-center gap-4">
@@ -34,7 +31,7 @@ export default function AppLayout({
         </div>
       </header>
       <div className="flex flex-1">
-        <AppSidebar counts={applicationCounts} />
+        <AppSidebar />
         <main className="flex-1 p-6 sm:p-8">
             {children}
         </main>

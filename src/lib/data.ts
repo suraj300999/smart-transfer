@@ -73,37 +73,6 @@ export function updateApplicationStatus(studentId: string, status: ApplicationSt
   return false;
 }
 
-export function getApplicationCounts(): Record<string, number> {
-  const counts: Record<string, number> = {
-    "Incoming Applications": 0,
-    "Mapped Applications": 0,
-    "Registrar Review": 0,
-    "Faculty's Review": 0,
-    "Finalized Applications": 0,
-    "Waitlist": 0,
-    "Denied": 0,
-  };
-
-  const statusMap: Record<ApplicationStatus, string> = {
-    'Pending': "Incoming Applications",
-    'Reviewed': "Mapped Applications",
-    'Registrar Review': "Registrar Review",
-    'Faculty Review': "Faculty's Review",
-    'Approved': "Finalized Applications",
-    'Waitlisted': "Waitlist",
-    'Rejected': "Denied"
-  };
-
-  for (const app of applications) {
-    const statusKey = statusMap[app.status];
-    if (statusKey in counts) {
-      counts[statusKey]++;
-    }
-  }
-
-  return counts;
-}
-
 // --- Helper Functions ---
 function hydrateApplication(app: StudentApplication): HydratedApplication | undefined {
   const student = getStudentById(app.studentId);

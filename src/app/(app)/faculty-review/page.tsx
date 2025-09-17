@@ -1,5 +1,5 @@
+
 'use client';
-import { useEffect, useCallback } from 'react';
 import { ApplicationsTable } from '@/components/pages/applications-table';
 import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
 import { useAppSelector } from '@/lib/redux/hooks';
@@ -28,7 +28,7 @@ export default function FacultyReviewPage() {
   const applicationData = useAppSelector((state) => state.applications.data[STATUS]);
   const error = useAppSelector((state) => state.applications.error[STATUS]);
 
-  const fetchApplications = useCallback((filters: { collegeStream?: string } = {}) => {
+  const handleFilterChange = (filters: { collegeStream?: string } = {}) => {
     if (user?.orgRef?.id) {
       searchStudentApplications({
         organisation: { organisationId: user.orgRef.id },
@@ -37,12 +37,8 @@ export default function FacultyReviewPage() {
         pagination: { pageNo: 0, totalSize: 0 },
       });
     }
-  }, [user, searchStudentApplications]);
-
-  useEffect(() => {
-    fetchApplications();
-  }, [fetchApplications]);
-
+  };
+  
   if (error) {
     return <div>Error loading applications: {error}</div>;
   }
@@ -53,7 +49,7 @@ export default function FacultyReviewPage() {
       applications={transformData(applicationData, STATUS)}
       status={STATUS}
       isLoading={isLoading || !applicationData}
-      onFilterChange={fetchApplications}
+      onFilterChange={handleFilterChange}
     />
   );
 }

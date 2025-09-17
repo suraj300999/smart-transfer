@@ -1,57 +1,75 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useAppDispatch, useAppSelector } from '@/lib/redux/hooks';
 import { loginSuccess } from '@/lib/redux/features/auth-slice';
 import { revalidateSession } from '@/lib/actions';
 import { usePathname, useRouter } from 'next/navigation';
+import { useSearchStudentApplicationsMutation } from '@/services/applications.api';
+
+const ALL_STATUSES = [
+    'incomplete',
+    'kph-pch-review',
+    'review-deny',
+    'faculty',
+    'admissible',
+    'review-eop',
+    'denied'
+];
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
-  const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
+  const { isAuthenticated, user } = useAppSelector((state) => state.auth);
   const [isSessionChecked, setIsSessionChecked] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
+  const [searchStudentApplications] = useSearchStudentApplicationsMutation();
+  const hasFetchedData = useRef(false);
 
   useEffect(() => {
     const isAuthPage = pathname.includes('/login') || pathname.includes('/virtue') || pathname.includes('/lyon');
 
-    // If we're on an auth page, don't run the session check.
-    // The login page will handle authentication.
     if (isAuthPage) {
       setIsSessionChecked(true);
       return;
     }
     
     const checkSession = async () => {
-      // If we are already authenticated in Redux, no need to check again
-      if (isAuthenticated) {
-        setIsSessionChecked(true);
-        return;
-      }
+      let userData = user;
       
-      // Try to load from sessionStorage first for faster UI response
-      try {
-        const storedUser = sessionStorage.getItem('top5-user');
-        if (storedUser) {
-          const userData = JSON.parse(storedUser);
-          dispatch(loginSuccess(userData));
+      if (!isAuthenticated) {
+        try {
+          const storedUser = sessionStorage.getItem('top5-user');
+          if (storedUser) {
+            const parsedUser = JSON.parse(storedUser);
+            dispatch(loginSuccess(parsedUser));
+            userData = parsedUser;
+          }
+        } catch (e) {
+          console.error("Could not parse user data from sessionStorage", e);
+          sessionStorage.removeItem('top5-user');
         }
-      } catch (e) {
-        console.error("Could not parse user data from sessionStorage", e);
-        sessionStorage.removeItem('top5-user');
       }
 
-      // Then, verify with the server
       const session = await revalidateSession();
-
       if (session.userData) {
         if (!isAuthenticated) {
            dispatch(loginSuccess(session.userData));
         }
-      } else {
-        // If no session data and not on an auth page, redirect to login
+        userData = session.userData;
+      }
+      
+      if (userData && !hasFetchedData.current) {
+          hasFetchedData.current = true; // Mark as fetched
+          for (const status of ALL_STATUSES) {
+              searchStudentApplications({
+                  organisation: { organisationId: userData.orgRef.id },
+                  admissionStatus: status,
+                  pagination: { pageNo: 0, totalSize: 0 },
+              });
+          }
+      } else if (!session.userData && !isAuthPage) {
         router.push('/lyon/login');
       }
       
@@ -59,10 +77,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
     };
 
     checkSession();
-  }, [dispatch, isAuthenticated, router, pathname]);
+  }, [dispatch, isAuthenticated, user, router, pathname, searchStudentApplications]);
 
-  // Render nothing until the session has been checked
-  // This prevents a flash of unauthenticated content
   if (!isSessionChecked) {
     return null; 
   }
