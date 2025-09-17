@@ -8,7 +8,7 @@ export default function ApplicationsPage() {
 
   return (
    <ApplicationsTable 
-      title="Incoming Applications"
+      title="Students"
       applications={applicationData}
     />
   );

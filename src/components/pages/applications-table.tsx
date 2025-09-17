@@ -58,6 +58,7 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
   const [selectedApplication, setSelectedApplication] = useState<ApplicationData | null>(null);
   const { toast } = useToast();
   const pathname = usePathname();
+  const [isTestOptional, setIsTestOptional] = useState(true);
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
     const destinationStatus = statusMapping[destination];
@@ -104,40 +105,30 @@ export function ApplicationsTable({ title, applications }: ApplicationsTableProp
       <div className="space-y-4">
         <header className="flex justify-between items-center">
           <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+           <div className="flex items-center gap-4">
+              <Select defaultValue="social-work">
+                  <SelectTrigger className="w-auto min-w-[200px] border-0 border-b-2 rounded-none focus:ring-0 focus:ring-offset-0">
+                      <SelectValue placeholder="Select Department" />
+                  </SelectTrigger>
+                  <SelectContent>
+                      <SelectItem value="social-work">Education and Social Work</SelectItem>
+                      <SelectItem value="engineering">Engineering</SelectItem>
+                      <SelectItem value="arts-sciences">Arts & Sciences</SelectItem>
+                  </SelectContent>
+              </Select>
+              <div className="flex items-center space-x-2">
+                  <Label htmlFor="test-policy" className={!isTestOptional ? 'text-muted-foreground' : ''}>Test Optional</Label>
+                  <Switch id="test-policy" checked={!isTestOptional} onCheckedChange={(checked) => setIsTestOptional(!checked)} />
+                  <Label htmlFor="test-policy" className={isTestOptional ? 'text-muted-foreground' : ''}>Test Mandatory</Label>
+              </div>
+              <Input placeholder="Search" className="w-48 border-0 border-b-2 rounded-none focus-visible:ring-0 focus-visible:ring-offset-0" />
+              <Button variant="ghost" size="icon">
+                  <Download className="h-5 w-5" />
+              </Button>
+          </div>
         </header>
 
         <Card>
-          <div className="p-4 border-b">
-              <div className="flex items-center justify-between gap-4">
-                  <div className='flex items-center gap-4 flex-1'>
-                      <Select defaultValue="social-work">
-                          <SelectTrigger className="w-full max-w-xs xl:max-w-sm">
-                              <SelectValue placeholder="Select Department" />
-                          </SelectTrigger>
-                          <SelectContent>
-                              <SelectItem value="social-work">Education and Social Work</SelectItem>
-                              <SelectItem value="engineering">Engineering</SelectItem>
-                              <SelectItem value="arts-sciences">Arts & Sciences</SelectItem>
-                          </SelectContent>
-                      </Select>
-                      <div className="hidden md:flex items-center space-x-2">
-                          <Switch id="test-optional" defaultChecked />
-                          <Label htmlFor="test-optional" className="whitespace-nowrap">Test Optional</Label>
-                      </div>
-                      <div className="hidden md:flex items-center space-x-2">
-                          <Switch id="test-mandatory" />
-                          <Label htmlFor="test-mandatory" className="whitespace-nowrap">Test Mandatory</Label>
-                      </div>
-                      <div className="relative flex-1 hidden sm:block">
-                          <Input placeholder="Search" className="pl-8" />
-                          <SlidersHorizontal className="absolute left-2 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      </div>
-                  </div>
-                  <Button variant="ghost" size="icon">
-                      <Download className="h-5 w-5" />
-                  </Button>
-              </div>
-          </div>
           <CardContent className="p-0">
             <div className="overflow-x-auto">
               <Table>
