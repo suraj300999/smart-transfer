@@ -7,10 +7,13 @@ export default function RootPage() {
   const authToken = cookieStore.get('auth_token');
 
   if (authToken) {
+    // Redirect authenticated users to the main app dashboard.
+    // The (app) group handles the layout with the sidebar.
     redirect('/');
   } else {
+    // Redirect unauthenticated users to the login page.
     redirect('/lyon/login');
   }
 
-  return null; // This page will never be rendered
+  return null; // This page will never be rendered directly.
 }

@@ -14,6 +14,8 @@ export default function AppLayout({
   const cookieStore = cookies();
   const authToken = cookieStore.get('auth_token');
 
+  // This layout protects all child routes. If the user is not authenticated,
+  // they are redirected to the login page.
   if (!authToken) {
     redirect('/lyon/login');
   }
