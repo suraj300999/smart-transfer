@@ -21,7 +21,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '../ui/colla
 import { Sheet, SheetContent, SheetTrigger } from '../ui/sheet';
 import { useState } from 'react';
 import { Badge } from '../ui/badge';
-import { Separator } from '../ui/separator';
 import { LyonLogo } from './logos/lyon-logo';
 
 type NavItem = {
@@ -50,8 +49,8 @@ function SidebarContent({ counts }: SidebarContentProps) {
 
   return (
     <>
-      <div className="h-14 flex items-center justify-center border-b">
-        <LyonLogo className="h-10 w-auto" />
+      <div className="h-20 flex items-center justify-center border-b bg-card">
+        <LyonLogo className="h-12 w-auto" />
       </div>
 
       <Collapsible defaultOpen={true}>
