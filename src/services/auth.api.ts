@@ -22,7 +22,8 @@ export const authApi = createApi({
       },
     }),
     getLoggedUser: builder.query({
-      query: (token: string) => {
+      query: () => {
+        const token = Cookies.get("auth_token");
         return {
           url: "tokenStatus",
           method: "GET",
