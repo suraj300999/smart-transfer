@@ -50,11 +50,11 @@ function SidebarContent({ counts }: SidebarContentProps) {
 
   return (
     <>
-      <div className="flex h-20 items-center justify-center bg-card">
-        <LyonLogo className="h-12 w-auto" />
+      <div className="flex h-16 items-center border-b bg-card px-6 md:hidden">
+        <LyonLogo />
       </div>
 
-      <Collapsible defaultOpen={true} className="border-t">
+      <Collapsible defaultOpen={true}>
         <CollapsibleTrigger asChild>
             <Button variant="ghost" className="w-full justify-between rounded-none px-4 py-2 text-left text-lg font-bold text-accent hover:bg-primary/90 hover:text-accent bg-primary">
                 VAST
@@ -69,7 +69,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                     href={item.href}
                     className={cn(
                     'flex items-center justify-between gap-3 border-b px-4 py-3 text-muted-foreground transition-all hover:text-primary',
-                     pathname === item.href && 'border-l-4 border-primary bg-primary/10 font-semibold text-primary'
+                     pathname === item.href && 'border-l-4 border-accent bg-primary/10 font-semibold text-primary'
                     )}
                 >
                     <div className="flex items-center gap-3">
