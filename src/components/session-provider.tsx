@@ -15,6 +15,15 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
+    const isAuthPage = pathname.includes('/login') || pathname.includes('/virtue') || pathname.includes('/lyon');
+
+    // If we're on an auth page, don't run the session check.
+    // The login page will handle authentication.
+    if (isAuthPage) {
+      setIsSessionChecked(true);
+      return;
+    }
+    
     const checkSession = async () => {
       // If we are already authenticated in Redux, no need to check again
       if (isAuthenticated) {
@@ -42,10 +51,8 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
            dispatch(loginSuccess(session.userData));
         }
       } else {
-        const isAuthPage = pathname.includes('/login') || pathname.includes('/virtue') || pathname.includes('/lyon');
-        if (!isAuthPage) {
-            router.push('/lyon/login');
-        }
+        // If no session data and not on an auth page, redirect to login
+        router.push('/lyon/login');
       }
       
       setIsSessionChecked(true);
