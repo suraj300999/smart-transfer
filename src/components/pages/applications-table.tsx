@@ -47,7 +47,7 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
 };
 
 const collegeStreamMapping: { [key: string]: string } = {
-    "arts-sciences": "Liberal Arts and Business",
+    "arts-sciences": "Business Administration",
     "education-social-work": "Communication",
     "health-sciences": "Nursing",
 };
