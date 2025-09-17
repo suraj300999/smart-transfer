@@ -37,6 +37,8 @@ type DialogState = {
   destination: ApplicationStatus;
 };
 
+const ITEMS_PER_PAGE = 10;
+
 const statusMapping: { [key: string]: ApplicationStatus } = {
     "Incoming Applications": "Pending",
     "Mapped Applications": "Reviewed",
@@ -74,11 +76,12 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const { toast } = useToast();
   const pathname = usePathname();
   const [isTestOptional, setIsTestOptional] = useState(true);
+  const [currentPage, setCurrentPage] = useState(0);
   
   const dispatch = useAppDispatch();
   const { user } = useAppSelector((state) => state.auth);
   const collegeStream = useAppSelector((state) => state.filter.collegeStream);
-  const [triggerSearch] = useLazySearchStudentApplicationsQuery();
+  const [triggerSearch, { isFetching }] = useLazySearchStudentApplicationsQuery();
   const isInitialMount = useRef(true);
 
   useEffect(() => {
@@ -87,15 +90,15 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
       return;
     }
 
-    if (collegeStream && user) {
+    if (user) {
       triggerSearch({
         organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
         admissionStatus: apiStatus,
         collegeStream: collegeStream,
-        pagination: { pageNo: 0, totalSize: 0 },
+        pagination: { pageNo: currentPage, totalSize: ITEMS_PER_PAGE },
       });
     }
-  }, [collegeStream, apiStatus, triggerSearch, user]);
+  }, [collegeStream, currentPage, apiStatus, triggerSearch, user]);
 
 
   const handleMoveClick = (studentName: string, studentId: string, destination: string) => {
@@ -139,11 +142,24 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
   const handleDepartmentChange = (value: string) => {
     const stream = collegeStreamMapping[value];
     if (stream) {
+        setCurrentPage(0);
         dispatch(setCollegeStream(stream));
     }
   };
+  
+  const handlePreviousPage = () => {
+    setCurrentPage((prev) => Math.max(0, prev - 1));
+  };
+  
+  const handleNextPage = () => {
+    setCurrentPage((prev) => prev + 1);
+  };
 
   const hasApplications = applications && applications.length > 0;
+  const isDataLoading = isLoading || isFetching;
+
+  const startItem = currentPage * ITEMS_PER_PAGE + 1;
+  const endItem = startItem + applications.length - 1;
 
   return (
     <>
@@ -189,7 +205,7 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {isLoading ? (
+                  {isDataLoading ? (
                     <TableRow>
                       <TableCell colSpan={8} className="h-24 text-center">
                         Loading applications...
@@ -265,12 +281,12 @@ export function ApplicationsTable({ title, applications, status, isLoading, apiS
               </Table>
             </div>
           <div className="flex items-center justify-end space-x-2 p-4 text-sm text-muted-foreground">
-              <span>{hasApplications ? `1 - ${applications.length}`: '0'} of {applications.length}</span>
+              <span>{hasApplications ? `${startItem} - ${endItem}` : '0'} of many</span>
               <div className="flex items-center space-x-1">
-                  <Button variant="ghost" size="icon" className="h-8 w-8" disabled={!hasApplications}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handlePreviousPage} disabled={currentPage === 0 || isDataLoading}>
                       &lt;
                   </Button>
-                  <Button variant="ghost" size="icon" className="h-8 w-8" disabled={!hasApplications}>
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleNextPage} disabled={applications.length < ITEMS_PER_PAGE || isDataLoading}>
                       &gt;
                   </Button>
               </div>

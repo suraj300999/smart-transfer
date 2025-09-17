@@ -12,11 +12,13 @@ const ALL_STATUSES = [
     'incomplete',
     'kph-pch-review',
     'review-deny',
-    'waitlist',
     'admissible',
     'review-eop',
-    'denied'
+    'denied',
+    'waitlist'
 ];
+
+const ITEMS_PER_PAGE = 10;
 
 export function SessionProvider({ children }: { children: React.ReactNode }) {
   const dispatch = useAppDispatch();
@@ -68,7 +70,7 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
                   organisation: { organisationId: "4c6e0de8-b80c-4548-8bb3-5a32deb14fc0", name: "Marquette University" },
                   admissionStatus: status,
                   collegeStream: collegeStream,
-                  pagination: { pageNo: 0, totalSize: 0 },
+                  pagination: { pageNo: 0, totalSize: ITEMS_PER_PAGE },
               });
           }
       } else if (!session.userData && !isAuthPage) {
