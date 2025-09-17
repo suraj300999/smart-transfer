@@ -68,7 +68,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                     href={item.href}
                     className={cn(
                     'flex items-center justify-between gap-3 px-4 py-3 text-muted-foreground transition-all hover:text-primary border-b',
-                     pathname === item.href && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
+                     pathname === item.href && 'bg-primary/10 text-primary border-l-4 border-primary font-semibold'
                     )}
                 >
                     <div className="flex items-center gap-3">
