@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import {
+  Home,
   FileText,
   Map,
   ClipboardList,
@@ -29,6 +30,7 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
+  { href: '/', label: 'Home', icon: Home },
   { href: '/applications', label: 'Incoming Applications', icon: FileText },
   { href: '/mapped-applications', label: 'Mapped Applications', icon: Map },
   { href: '/registrar-review', label: 'Registrar Review', icon: ClipboardList },
@@ -66,7 +68,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
                     href={item.href}
                     className={cn(
                     'flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary hover:bg-muted',
-                    pathname === item.href && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
+                     (pathname === item.href || (item.href === "/" && pathname === "/")) && 'bg-primary/10 text-primary border-l-4 border-orange-500 font-semibold'
                     )}
                 >
                     <div className="flex items-center gap-3">
@@ -86,7 +88,7 @@ function SidebarContent({ counts }: SidebarContentProps) {
       
       <div className="mt-auto">
          <p className="text-xs text-muted-foreground text-center">
-            Copyright &copy; {new Date().getFullYear()} Virtue Analytics Inc.
+            Copyright &copy; 2025 Virtue Analytics Inc.
             <br />
             All Rights Reserved.
          </p>
