@@ -1,0 +1,35 @@
+
+import { redirect } from 'next/navigation';
+import { cookies } from 'next/headers';
+import { getApplicationCounts } from '@/lib/data';
+import { AppSidebar, MobileSidebar } from '@/components/pages/sidebar';
+
+
+export default function AppLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('auth_token');
+
+  if (!authToken) {
+    redirect('/lyon/login');
+  }
+  
+  const applicationCounts = getApplicationCounts();
+
+  return (
+    <div className="flex min-h-screen w-full bg-muted/40">
+      <AppSidebar counts={applicationCounts} />
+      <div className="flex flex-col flex-1">
+         <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background px-4 sm:static sm:h-auto sm:border-0 sm:bg-transparent sm:px-6">
+            <MobileSidebar counts={applicationCounts} />
+         </header>
+         <main className="flex-1 p-4 sm:px-6 sm:py-0">
+            {children}
+         </main>
+      </div>
+    </div>
+  );
+}
