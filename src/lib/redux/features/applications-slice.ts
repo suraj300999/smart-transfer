@@ -1,5 +1,4 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { applicationsApi } from '@/services/applications.api';
 import type { ApiApplication, ApplicationStatus } from '@/lib/definitions';
 
 interface ApplicationsState {
@@ -27,44 +26,30 @@ const statusMapping: { [key: string]: ApplicationStatus } = {
 const applicationsSlice = createSlice({
   name: 'applications',
   initialState,
-  reducers: {},
-  extraReducers: (builder) => {
-    builder
-      .addMatcher(
-        applicationsApi.endpoints.searchStudentApplications.matchPending,
-        (state, action) => {
-          const apiStatus = action.meta.arg.originalArgs.admissionStatus;
-          const frontendStatus = statusMapping[apiStatus];
-          if (frontendStatus) {
-            state.loading[frontendStatus] = true;
+  reducers: {
+    setData(state, action: PayloadAction<{ status: string, data: ApiApplication[] }>) {
+        const frontendStatus = statusMapping[action.payload.status];
+        if (frontendStatus) {
+            state.data[frontendStatus] = action.payload.data;
+            state.loading[frontendStatus] = false;
             state.error[frontendStatus] = null;
-          }
         }
-      )
-      .addMatcher(
-        applicationsApi.endpoints.searchStudentApplications.matchFulfilled,
-        (state, action: PayloadAction<{ content: ApiApplication[] }>) => {
-          const apiStatus = action.meta.arg.originalArgs.admissionStatus;
-          const frontendStatus = statusMapping[apiStatus];
-          if (frontendStatus) {
+    },
+    setLoading(state, action: PayloadAction<{ status: string, isLoading: boolean }>) {
+        const frontendStatus = statusMapping[action.payload.status];
+        if (frontendStatus) {
+            state.loading[frontendStatus] = action.payload.isLoading;
+        }
+    },
+    setError(state, action: PayloadAction<{ status: string, error: string | null }>) {
+        const frontendStatus = statusMapping[action.payload.status];
+        if (frontendStatus) {
+            state.error[frontendStatus] = action.payload.error;
             state.loading[frontendStatus] = false;
-            // Directly set the data from the payload, replacing any existing data.
-            state.data[frontendStatus] = action.payload.content;
-          }
         }
-      )
-      .addMatcher(
-        applicationsApi.endpoints.searchStudentApplications.matchRejected,
-        (state, action) => {
-          const apiStatus = action.meta.arg.originalArgs.admissionStatus;
-          const frontendStatus = statusMapping[apiStatus];
-           if (frontendStatus) {
-            state.loading[frontendStatus] = false;
-            state.error[frontendStatus] = action.error.message || 'Failed to fetch applications';
-          }
-        }
-      );
+    }
   },
 });
 
+export const { setData, setLoading, setError } = applicationsSlice.actions;
 export default applicationsSlice.reducer;

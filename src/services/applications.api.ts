@@ -1,6 +1,8 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { getCurrentUrl } from '@/lib/config';
 import type { RootState } from "@/lib/redux/store";
+import { setData } from "@/lib/redux/features/applications-slice";
+import type { ApiApplication } from "@/lib/definitions";
 
 export type SearchPayload = {
     organisation: {
@@ -29,7 +31,7 @@ export const applicationsApi = createApi({
     }
   }),
   endpoints: (builder) => ({
-    searchStudentApplications: builder.query({
+    searchStudentApplications: builder.query<{ content: ApiApplication[] }, SearchPayload>({
       query: (body: SearchPayload) => {
         return {
           url: "/search",
@@ -37,8 +39,16 @@ export const applicationsApi = createApi({
           body,
         };
       },
+      async onQueryStarted(arg, { dispatch, queryFulfilled }) {
+        try {
+          const { data } = await queryFulfilled;
+          dispatch(setData({ status: arg.admissionStatus, data: data.content }));
+        } catch (error) {
+          console.error('Failed to fetch and set applications', error);
+        }
+      },
     }),
   }),
 });
 
-export const { useSearchStudentApplicationsQuery, useLazySearchStudentApplicationsQuery } = applicationsApi;
+export const { useLazySearchStudentApplicationsQuery, useSearchStudentApplicationsQuery } = applicationsApi;
