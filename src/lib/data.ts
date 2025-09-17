@@ -1,98 +1,127 @@
-import type { Drill, Session, HydratedSession } from './definitions';
+
+import type { Student, StudentApplication, ApplicationStatus, Transcript, HydratedApplication } from './definitions';
 
 // In-memory store to simulate a database.
-let drills: Drill[] = [
-  { id: 'drill_001', name: 'Full-Court Layups', description: 'Players form two lines at one baseline and practice layups on the opposite basket.', duration: 10, category: 'Warm-up' },
-  { id: 'drill_002', name: 'Two-Ball Dribbling', description: 'Players dribble two basketballs simultaneously, focusing on control and coordination.', duration: 15, category: 'Dribbling' },
-  { id: 'drill_003', name: 'Star Shooting', description: 'Players shoot from 5 spots around the perimeter, moving in a star pattern.', duration: 20, category: 'Shooting' },
-  { id: 'drill_004', name: 'Defensive Slides', description: 'Players practice defensive slides along the baseline and free-throw line.', duration: 10, category: 'Defense' },
-  { id: 'drill_005', name: '3-on-2 Fast Break', description: 'Offense tries to score in a fast break situation against two defenders.', duration: 20, category: 'Game Situation' },
-  { id: 'drill_006', name: 'Free Throw Ladder', description: 'Players shoot free throws. Make one, take a step back. Miss one, take a step forward.', duration: 10, category: 'Shooting' },
-  { id: 'drill_007', name: 'Pick and Roll Basics', description: 'Practice the fundamentals of setting a screen and rolling to the basket.', duration: 15, category: 'Playmaking' },
-  { id: 'drill_008', name: 'Static Stretching', description: 'Hold various stretches for 30 seconds each to improve flexibility and aid recovery.', duration: 5, category: 'Cool-down' },
+let students: Student[] = [
+  { id: 'stu_001', name: 'Emily Lindsey', email: 'emily.l@example.com', gpa: 3.8, act: 32, sat: 1450, courseApplied: 'Computer Science', faculty: 'Engineering', isLegacy: false, isAthlete: true, isFirstGeneration: true, isTwin: false },
+  { id: 'stu_002', name: 'John Allen', email: 'john.a@example.com', gpa: 3.5, act: 29, sat: 1350, courseApplied: 'Biology', faculty: 'Arts & Sciences', isLegacy: true, isAthlete: false, isFirstGeneration: false, isTwin: false },
+  { id: 'stu_003', name: 'Maria Garcia', email: 'maria.g@example.com', gpa: 3.9, act: 34, sat: 1500, courseApplied: 'Education', faculty: 'Education and Social Work', isLegacy: false, isAthlete: false, isFirstGeneration: false, isTwin: true },
+  { id: 'stu_004', name: 'David Smith', email: 'david.s@example.com', gpa: 3.2, act: 26, sat: 1200, courseApplied: 'Mechanical Engineering', faculty: 'Engineering', isLegacy: false, isAthlete: true, isFirstGeneration: false, isTwin: false },
+  { id: 'stu_005', name: 'Sophia Chen', email: 'sophia.c@example.com', gpa: 4.0, act: 35, sat: 1550, courseApplied: 'History', faculty: 'Arts & Sciences', isLegacy: false, isAthlete: false, isFirstGeneration: true, isTwin: false },
+  { id: 'stu_006', name: 'Michael Brown', email: 'michael.b@example.com', gpa: 3.7, act: 30, sat: 1400, courseApplied: 'Social Work', faculty: 'Education and Social Work', isLegacy: false, isAthlete: false, isFirstGeneration: false, isTwin: false },
 ];
 
-let sessions: Session[] = [
-  {
-    id: 'ses_001',
-    title: 'U14s Tuesday Practice',
-    date: '2024-10-08T18:00:00.000Z',
-    objective: 'Focus on dribbling under pressure and finishing at the rim.',
-    drills: ['drill_001', 'drill_002', 'drill_005'],
-  },
-  {
-    id: 'ses_002',
-    title: 'Varsity Shooting Clinic',
-    date: '2024-10-10T19:30:00.000Z',
-    objective: 'Improve shooting accuracy from mid-range and the three-point line.',
-    drills: ['drill_003', 'drill_006'],
-  },
-  {
-    id: 'ses_003',
-    title: 'Pre-Game Warmup',
-    date: '2024-10-12T17:00:00.000Z',
-    objective: 'Get players physically and mentally ready for the game.',
-    drills: ['drill_001', 'drill_004'],
-  },
+let applications: StudentApplication[] = [
+  { id: 'app_001', studentId: 'stu_001', status: 'Pending', counselor: 'Dr. Evelyn Reed' },
+  { id: 'app_002', studentId: 'stu_002', status: 'Reviewed', counselor: 'Mr. David Chen' },
+  { id: 'app_003', studentId: 'stu_003', status: 'Registrar Review', counselor: 'Ms. Sarah Jones' },
+  { id: 'app_004', studentId: 'stu_004', status: 'Faculty Review', counselor: 'Dr. Evelyn Reed' },
+  { id: 'app_005', studentId: 'stu_005', status: 'Approved', counselor: 'Mr. David Chen' },
+  { id: 'app_006', studentId: 'stu_006', status: 'Waitlisted', counselor: 'Ms. Sarah Jones' },
+  { id: 'app_007', studentId: 'stu_003', status: 'Rejected', counselor: 'Ms. Sarah Jones' },
+];
+
+let transcripts: Transcript[] = [
+    {
+        studentId: 'stu_001',
+        classRank: '5/500',
+        gpa: '3.8',
+        semesters: [
+            { id: 'sem1', name: 'Semester 1', year: '2022', courses: [{ name: 'Algebra II', grade: 'A', isAp: false }, { name: 'English 10', grade: 'A', isAp: false }, { name: 'Biology', grade: 'B', isAp: false }] },
+            { id: 'sem2', name: 'Semester 2', year: '2022', courses: [{ name: 'Pre-Calculus', grade: 'A', isAp: false }, { name: 'English 10', grade: 'A', isAp: true }, { name: 'Chemistry', grade: 'A', isAp: false }] },
+            { id: 'sem3', name: 'Semester 3', year: '2023', courses: [{ name: 'Calculus', grade: 'A', isAp: true }, { name: 'English 11', grade: 'B', isAp: true }, { name: 'Physics', grade: 'B', isAp: false }] },
+            { id: 'sem4', name: 'Semester 4', year: '2023', courses: [{ name: 'Statistics', grade: 'A', isAp: true }, { name: 'English 11', grade: 'A', isAp: true }, { name: 'US History', grade: 'A', isAp: true }] },
+            { id: 'sem5', name: 'Semester 5', year: '2024', courses: [{ name: 'Computer Science', grade: 'A', isAp: true }, { name: 'World Literature', grade: 'A', isAp: false }, { name: 'Government', grade: 'A', isAp: true }] },
+        ]
+    }
 ];
 
 // --- API Functions ---
 
-// DRILLS
-export function getAllDrills(): Drill[] {
-  return drills;
+export function getStudentById(id: string): Student | undefined {
+  return students.find(s => s.id === id);
 }
 
-export function getDrillById(id: string): Drill | undefined {
-  return drills.find(d => d.id === id);
+export function getApplicationByStudentId(studentId: string): StudentApplication | undefined {
+  return applications.find(a => a.studentId === studentId);
 }
 
-// SESSIONS
-export function getAllSessions(): HydratedSession[] {
-  return sessions.map(hydrateSession).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+export function getTranscriptByStudentId(studentId: string): Transcript | undefined {
+  return transcripts.find(t => t.studentId === studentId);
 }
 
-export function getSessionById(id: string): HydratedSession | undefined {
-  const session = sessions.find(s => s.id === id);
-  return session ? hydrateSession(session) : undefined;
+
+export function getHydratedApplications(status: ApplicationStatus): HydratedApplication[] {
+  return applications
+    .filter(app => app.status === status)
+    .map(hydrateApplication)
+    .filter((app): app is HydratedApplication => app !== undefined);
 }
 
-export function createSession(data: Omit<Session, 'id'>): HydratedSession {
-  const newSession: Session = {
-    id: `ses_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
-    ...data,
-  };
-  sessions.push(newSession);
-  return hydrateSession(newSession);
+export function getAllHydratedApplications(): HydratedApplication[] {
+    return applications
+        .map(hydrateApplication)
+        .filter((app): app is HydratedApplication => app !== undefined);
 }
 
-export function updateSession(id: string, data: Partial<Omit<Session, 'id'>>): HydratedSession | undefined {
-  const sessionIndex = sessions.findIndex(s => s.id === id);
-  if (sessionIndex === -1) {
-    return undefined;
+export function updateApplicationStatus(studentId: string, status: ApplicationStatus): boolean {
+  const appIndex = applications.findIndex(a => a.studentId === studentId);
+  if (appIndex > -1) {
+    applications[appIndex].status = status;
+    return true;
   }
-  sessions[sessionIndex] = { ...sessions[sessionIndex], ...data };
-  return hydrateSession(sessions[sessionIndex]);
+  return false;
 }
 
-export function deleteSession(id: string): boolean {
-  const initialLength = sessions.length;
-  sessions = sessions.filter(s => s.id !== id);
-  return sessions.length < initialLength;
-}
+export function getApplicationCounts(): Record<string, number> {
+  const counts: Record<string, number> = {
+    "Incoming Applications": 0,
+    "Mapped Applications": 0,
+    "Registrar Review": 0,
+    "Faculty's Review": 0,
+    "Finalized Applications": 0,
+    "Waitlist": 0,
+    "Denied": 0,
+  };
 
+  const statusMap: Record<ApplicationStatus, string> = {
+    'Pending': "Incoming Applications",
+    'Reviewed': "Mapped Applications",
+    'Registrar Review': "Registrar Review",
+    'Faculty Review': "Faculty's Review",
+    'Approved': "Finalized Applications",
+    'Waitlisted': "Waitlist",
+    'Rejected': "Denied"
+  };
+
+  for (const app of applications) {
+    const statusKey = statusMap[app.status];
+    if (statusKey in counts) {
+      counts[statusKey]++;
+    }
+  }
+
+  return counts;
+}
 
 // --- Helper Functions ---
-function hydrateSession(session: Session): HydratedSession {
-  const sessionDrills = session.drills
-    .map(drillId => getDrillById(drillId))
-    .filter((d): d is Drill => d !== undefined);
+function hydrateApplication(app: StudentApplication): HydratedApplication | undefined {
+  const student = getStudentById(app.studentId);
+  if (!student) {
+    return undefined;
+  }
   
-  const totalDuration = sessionDrills.reduce((total, drill) => total + drill.duration, 0);
+  const [firstName, ...lastNameParts] = student.name.split(' ');
+  const lastName = lastNameParts.join(' ');
 
   return {
-    ...session,
-    drills: sessionDrills,
-    totalDuration,
+    ...app,
+    studentName: student.name,
+    firstName: firstName,
+    lastName: lastName,
+    gpa: student.gpa,
+    act: student.act,
+    counselor: app.counselor,
+    studentData: student,
   };
 }
